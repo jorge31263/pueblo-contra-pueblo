@@ -66,6 +66,18 @@ describe("AvisoLegal", () => {
   });
 
   /**
+   * Nombrar la licencia no basta: quien quiera reutilizar el código necesita
+   * leer las condiciones, y el fichero está a un clic.
+   */
+  it("enlaza el fichero de la licencia", async () => {
+    await abrir();
+    expect(screen.getByRole("link", { name: /MIT/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("/LICENSE"),
+    );
+  });
+
+  /**
    * El aviso nombra la licencia del código. Si el LICENSE del repositorio
    * cambiara de licencia, el aviso estaría diciendo otra cosa.
    */

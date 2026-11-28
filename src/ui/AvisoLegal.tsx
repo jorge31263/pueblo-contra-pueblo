@@ -1,6 +1,7 @@
 import { Panel } from "./Panel.js";
 
 const AVISOS = "https://github.com/jorge31263/pueblo-contra-pueblo";
+const LICENCIA = `${AVISOS}/blob/HEAD/LICENSE`;
 const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement";
 
 /**
@@ -69,8 +70,11 @@ export function AvisoLegal() {
         exactos, y el juego no sirve como fuente para nada serio.
       </p>
       <p>
-        El código del juego, que es otra cosa que los datos, se publica con licencia MIT: se
-        puede copiar, cambiar y reutilizar citando de dónde sale.
+        El código del juego, que es otra cosa que los datos, se publica con{" "}
+        <a href={LICENCIA} className="underline" target="_blank" rel="noopener noreferrer">
+          licencia MIT
+        </a>
+        : se puede copiar, cambiar y reutilizar citando de dónde sale.
       </p>
 
       <h3 className="pt-2 font-semibold text-slate-900">Responsabilidad</h3>
