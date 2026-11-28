@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { informeDeContraste, MINIMO_AA } from "../pruebas/contraste.js";
 import { ComoSeJuega } from "./ComoSeJuega.js";
 import {
   PARAMETROS,
@@ -91,5 +92,19 @@ describe("ComoSeJuega", () => {
     expect(screen.getByRole("button", { name: /cerrar/i })).toHaveFocus();
     await usuario.tab({ shift: true });
     expect(screen.getByRole("button", { name: /cerrar/i })).toHaveFocus();
+  });
+});
+
+/**
+ * El panel abierto tapa el juego y nadie lo medía: las pruebas de las
+ * pantallas solo ven la forma con la que cargan, y un panel cerrado no pinta
+ * una letra.
+ */
+describe("ComoSeJuega: contraste", () => {
+  it(`todo el texto del panel abierto llega al mínimo AA de ${MINIMO_AA}:1`, async () => {
+    const usuario = userEvent.setup();
+    const { container } = render(<ComoSeJuega />);
+    await usuario.click(screen.getByRole("button", { name: /cómo se juega/i }));
+    expect(informeDeContraste(container)).toBe("");
   });
 });

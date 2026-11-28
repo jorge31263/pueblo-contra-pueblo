@@ -44,14 +44,14 @@ export function Panel({ etiqueta, titulo, children }: Props) {
         ref={boton}
         type="button"
         onClick={() => setAbierto(true)}
-        className="text-sm text-slate-500 underline hover:text-slate-900"
+        className="text-sm text-apagado underline hover:text-bosque"
       >
         {etiqueta}
       </button>
 
       {abierto && (
         <div
-          className="fixed inset-0 z-10 flex items-end justify-center bg-slate-900/50 p-0 sm:items-center sm:p-4"
+          className="fixed inset-0 z-10 flex items-end justify-center bg-tinta/50 p-0 sm:items-center sm:p-4"
           onClick={(evento) => {
             if (evento.target === evento.currentTarget) cerrar();
           }}
@@ -86,25 +86,25 @@ export function Panel({ etiqueta, titulo, children }: Props) {
                 primero.focus();
               }
             }}
-            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-white p-6 text-left shadow-xl sm:rounded-2xl"
+            className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-t-2xl bg-papel p-6 text-left shadow-xl sm:rounded-2xl"
           >
             {/* Pegada arriba: al bajar en el móvil, la salida se quedaba fuera
                 de la pantalla. */}
-            <div className="sticky top-0 -mt-2 flex items-start justify-between gap-4 bg-white pb-2 pt-2">
-              <h2 id={idTitulo} className="text-2xl font-bold text-slate-900">
+            <div className="sticky top-0 -mt-2 flex items-start justify-between gap-4 bg-papel pb-2 pt-2">
+              <h2 id={idTitulo} className="font-titular text-2xl font-semibold text-tinta">
                 {titulo}
               </h2>
               <button
                 type="button"
                 onClick={cerrar}
-                className="-m-2 shrink-0 rounded-full p-2 text-2xl leading-none text-slate-500 hover:text-slate-900"
+                className="-m-2 shrink-0 rounded-full p-2 text-2xl leading-none text-apagado hover:text-bosque"
               >
                 <span aria-hidden="true">×</span>
                 <span className="sr-only">Cerrar</span>
               </button>
             </div>
 
-            <div className="mt-4 space-y-4 text-slate-700">{children}</div>
+            <div className="mt-4 space-y-4 text-suave">{children}</div>
           </div>
         </div>
       )}

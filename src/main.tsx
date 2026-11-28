@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.js";
 import { cargarSnapshot } from "./catalogo.js";
 import { Pie } from "./ui/Pie.js";
+import { PantallaError } from "./ui/PantallaError.js";
 import "./estilos.css";
 
 /**
@@ -35,13 +36,7 @@ cargarSnapshot()
     // Una pantalla en blanco no le dice nada a nadie.
     raiz.render(
       <>
-        <p className="mx-auto max-w-md px-4 py-16 text-center text-slate-600">
-          No he podido cargar los pueblos. Prueba a recargar la página.
-          <br />
-          <span className="text-sm text-slate-500">
-            {error instanceof Error ? error.message : String(error)}
-          </span>
-        </p>
+        <PantallaError error={error} />
         <Pie />
       </>,
     ),

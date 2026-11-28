@@ -7,14 +7,14 @@ import { ENLACES } from "../enlaces.js";
  */
 export function Pie() {
   return (
-    <footer className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs leading-relaxed text-slate-500">
+    <footer className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs leading-relaxed text-apagado">
       <p>
         Habitantes del padrón del{" "}
-        <a href="https://www.ine.es" className="underline hover:text-slate-900">
+        <a href="https://www.ine.es" className="underline hover:text-bosque">
           INE
         </a>
         . Altitud y extensión del Nomenclátor Geográfico del{" "}
-        <a href="https://www.ign.es" className="underline hover:text-slate-900">
+        <a href="https://www.ign.es" className="underline hover:text-bosque">
           ign.es
         </a>
         .
@@ -24,7 +24,7 @@ export function Pie() {
         Código con{" "}
         <a
           href={ENLACES.licencia}
-          className="underline hover:text-slate-900"
+          className="underline hover:text-bosque"
         >
           licencia MIT
         </a>
