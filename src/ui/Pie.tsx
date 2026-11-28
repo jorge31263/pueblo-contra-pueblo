@@ -1,3 +1,5 @@
+import { ENLACES } from "../enlaces.js";
+
 /**
  * El Nomenclátor del IGN es CC-BY 4.0 y obliga a reconocer la fuente donde se
  * publiquen los datos derivados, con esa fórmula exacta. No es decoración: es
@@ -18,6 +20,16 @@ export function Pie() {
         .
       </p>
       <p className="mt-1">Obra derivada de NGMEP CC-BY 4.0 ign.es</p>
+      <p className="mt-1">
+        Código con{" "}
+        <a
+          href={ENLACES.licencia}
+          className="underline hover:text-slate-900"
+        >
+          licencia MIT
+        </a>
+        .
+      </p>
     </footer>
   );
 }

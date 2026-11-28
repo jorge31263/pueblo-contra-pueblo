@@ -1,7 +1,7 @@
 import { Panel } from "./Panel.js";
+import { ENLACES } from "../enlaces.js";
 import type { Fuentes } from "../catalogo.js";
 
-const AVISOS = "https://github.com/jorge31263/pueblo-contra-pueblo/issues";
 
 const MES_Y_ANO = new Intl.DateTimeFormat("es-ES", {
   month: "long",
@@ -63,7 +63,7 @@ export function DeDondeSalenLosDatos({ fuentes }: { fuentes: Fuentes }) {
       </p>
       <p>
         ¿Has visto un pueblo con una cifra que no te cuadra?{" "}
-        <a href={AVISOS} className="underline" target="_blank" rel="noopener noreferrer">
+        <a href={ENLACES.issues} className="underline" target="_blank" rel="noopener noreferrer">
           Cuéntamelo aquí
         </a>
         . Si el error es nuestro se arregla, y si viene de la fuente al menos queda apuntado.

@@ -1,7 +1,6 @@
 import { Panel } from "./Panel.js";
+import { ENLACES } from "../enlaces.js";
 
-const AVISOS = "https://github.com/jorge31263/pueblo-contra-pueblo";
-const LICENCIA = `${AVISOS}/blob/HEAD/LICENSE`;
 const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement";
 
 /**
@@ -21,7 +20,7 @@ export function AvisoLegal() {
         Pueblo contra pueblo es un juego gratuito que mantiene{" "}
         {TITULAR ?? "una persona a título particular"} por gusto. No tiene publicidad, no vende
         nada, no pide dinero y no persigue ánimo de lucro. El código está{" "}
-        <a href={AVISOS} className="underline" target="_blank" rel="noopener noreferrer">
+        <a href={ENLACES.repositorio} className="underline" target="_blank" rel="noopener noreferrer">
           publicado entero
         </a>
         , así que cualquiera puede comprobar lo que dice este aviso en vez de creérselo.
@@ -71,7 +70,7 @@ export function AvisoLegal() {
       </p>
       <p>
         El código del juego, que es otra cosa que los datos, se publica con{" "}
-        <a href={LICENCIA} className="underline" target="_blank" rel="noopener noreferrer">
+        <a href={ENLACES.licencia} className="underline" target="_blank" rel="noopener noreferrer">
           licencia MIT
         </a>
         : se puede copiar, cambiar y reutilizar citando de dónde sale.
@@ -82,7 +81,7 @@ export function AvisoLegal() {
         Esto es un juego hecho en los ratos libres. No se garantiza que esté disponible, ni que
         siga estándolo mañana, ni que las cifras estén al día. Si encuentras un error,{" "}
         <a
-          href={`${AVISOS}/issues`}
+          href={ENLACES.issues}
           className="underline"
           target="_blank"
           rel="noopener noreferrer"

@@ -16,6 +16,18 @@ describe("Pie", () => {
     expect(screen.getByText(/INE/)).toBeInTheDocument();
   });
 
+  /**
+   * El pie sale en todas las pantallas, así que es el sitio donde la licencia
+   * del código está siempre a un clic, sin abrir el aviso legal.
+   */
+  it("enlaza la licencia del código", () => {
+    render(<Pie />);
+    expect(screen.getByRole("link", { name: /MIT/i })).toHaveAttribute(
+      "href",
+      expect.stringContaining("/LICENSE"),
+    );
+  });
+
   it("enlaza las dos fuentes", () => {
     render(<Pie />);
     expect(screen.getByRole("link", { name: /ign\.es/i })).toHaveAttribute("href", "https://www.ign.es");
