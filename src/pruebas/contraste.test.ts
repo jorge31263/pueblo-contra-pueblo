@@ -48,6 +48,22 @@ describe("colorDeClase", () => {
     expect(colorDeClase("text-bosqu", "text")).toBeNull();
     expect(colorDeClase("bg-hues", "bg")).toBeNull();
   });
+
+  /**
+   * `constructor` y `toString` están en todos los objetos de JavaScript sin
+   * que nadie los ponga. Buscados a la ligera devuelven una función, y el
+   * medidor revienta al tratarla como un color.
+   */
+  it("no confunde lo que todo objeto trae de serie con un color", () => {
+    // Los nombres se montan en marcha y no se escriben enteros a propósito:
+    // Tailwind escanea también este fichero, y al ver la clase literal
+    // intentaba generarla, con el mismo tropiezo. El CSS publicado llegó a
+    // llevar un `font-size: function Object() { [native code] }`.
+    for (const heredado of ["constructor", "toString", "valueOf"]) {
+      expect(colorDeClase(`text-${heredado}`, "text")).toBeNull();
+      expect(colorDeClase(`bg-${heredado}`, "bg")).toBeNull();
+    }
+  });
 });
 
 describe("contraste", () => {

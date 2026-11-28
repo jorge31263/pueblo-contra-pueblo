@@ -3,8 +3,21 @@
  * un fichero, no la familia entera. Viene del paquete instalado y no de un CDN
  * porque el juego funciona sin conexión, y una fuente que hay que ir a buscar
  * fuera se queda sin cargar justo cuando más falta hace.
+ *
+ * El @font-face va escrito aquí en vez de importar el CSS del paquete porque
+ * ese declara también un .woff de respaldo, y Vite lo publica aunque ningún
+ * navegador capaz de ejecutar este juego lo vaya a pedir nunca.
+ *
+ * `swap` y no `block`: mientras la fuente carga se lee en Georgia, que es
+ * mejor que un titular invisible.
  */
-@import "@fontsource/fraunces/latin-600.css";
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/fraunces/files/fraunces-latin-600-normal.woff2") format("woff2");
+}
 
 @tailwind base;
 @tailwind components;

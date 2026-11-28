@@ -51,16 +51,16 @@ export function PantallaInicio({
         Modo libre
       </button>
 
-      <dl className="flex w-full justify-center gap-10 border-t border-linea pt-6 text-xs uppercase tracking-wide text-apagado">
+      <dl className="flex w-full justify-center gap-10 border-t border-linea pt-6 text-sm text-apagado">
         <div>
           <dt>Mejor racha en el reto</dt>
-          <dd className="mt-1 text-3xl font-bold tabular-nums tracking-normal text-tinta">
+          <dd className="mt-1 text-3xl font-bold tabular-nums text-tinta">
             {mejorDiario}
           </dd>
         </div>
         <div>
           <dt>Mejor racha libre</dt>
-          <dd className="mt-1 text-3xl font-bold tabular-nums tracking-normal text-tinta">
+          <dd className="mt-1 text-3xl font-bold tabular-nums text-tinta">
             {mejorLibre}
           </dd>
         </div>

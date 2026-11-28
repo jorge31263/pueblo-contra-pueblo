@@ -15,6 +15,17 @@ describe("la tipografía", () => {
     expect(estilos).toContain("@fontsource/fraunces");
   });
 
+  /**
+   * El CSS que trae el paquete declara woff2 y woff, y Vite saca los dos al
+   * despliegue aunque ningún navegador actual pida el segundo: 22 kB que
+   * nadie descarga pero que hay que publicar y cachear.
+   */
+  it("solo despliega el woff2, que es el único que se pide", () => {
+    const fuentes = [...estilos.matchAll(/url\("([^"]+)"\)/g)].map((m) => m[1]!);
+    expect(fuentes).not.toEqual([]);
+    for (const fichero of fuentes) expect(fichero).toMatch(/\.woff2$/);
+  });
+
   /** SIL OFL: la licencia viaja con la fuente. */
   it("la fuente llega con su licencia", () => {
     const licencia = join(process.cwd(), "node_modules", "@fontsource", "fraunces", "LICENSE");
