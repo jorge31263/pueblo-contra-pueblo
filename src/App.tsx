@@ -16,7 +16,12 @@ import { PantallaInicio } from "./ui/PantallaInicio.js";
 import { PantallaRonda } from "./ui/PantallaRonda.js";
 import { PantallaResumen } from "./ui/PantallaResumen.js";
 
-type EnJuego = { modo: Modo; partida: Partida };
+/**
+ * `mejorAnterior` se guarda al empezar y no se vuelve a mirar: la pantalla de
+ * resumen compara con lo que había antes de esta partida, y en cuanto la
+ * partida termina lo guardado ya incluye su propia racha.
+ */
+type EnJuego = { modo: Modo; partida: Partida; mejorAnterior: number };
 
 // `fuentes` es informativa: un snapshot sin procedencia se juega igual, así
 // que su ausencia no puede impedir que el juego arranque.
@@ -25,7 +30,11 @@ export function App({ catalogo, fuentes = {} }: { catalogo: Catalogo; fuentes?: 
     // Solo al arrancar: el juego no reacciona a cambios del hash en caliente.
     const elegido = modoDesdeUrl(window.location.hash);
     if (elegido.modo !== "libre") return null;
-    return { modo: "libre", partida: nuevaPartida(catalogo, elegido.semilla ?? semillaAleatoria()) };
+    return {
+      modo: "libre",
+      partida: nuevaPartida(catalogo, elegido.semilla ?? semillaAleatoria()),
+      mejorAnterior: leerMejorRacha("libre"),
+    };
   });
 
   /**
@@ -48,7 +57,7 @@ export function App({ catalogo, fuentes = {} }: { catalogo: Catalogo; fuentes?: 
   }, []);
 
   const empezar = (modo: Modo, semilla: string) =>
-    setJuego({ modo, partida: nuevaPartida(catalogo, semilla) });
+    setJuego({ modo, partida: nuevaPartida(catalogo, semilla), mejorAnterior: leerMejorRacha(modo) });
 
   const terminar = (siguiente: Partida) => {
     if (juego === null) return;
@@ -116,7 +125,7 @@ export function App({ catalogo, fuentes = {} }: { catalogo: Catalogo; fuentes?: 
     <PantallaResumen
       fuentes={fuentes}
       racha={juego.partida.racha}
-      mejor={leerMejorRacha(juego.modo)}
+      mejorAnterior={juego.mejorAnterior}
       modo={juego.modo}
       semilla={juego.partida.semilla}
       url={window.location.origin + window.location.pathname}
