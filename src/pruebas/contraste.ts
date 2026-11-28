@@ -107,8 +107,10 @@ function conTextoPropio(raiz: Element): Element[] {
 export type Hallazgo = { texto: string; color: string; fondo: string; razon: number };
 
 /**
- * Todo texto que no llegue al mínimo. El fondo por defecto es blanco y el
- * color por defecto negro, que es lo que hereda la página sin clase propia.
+ * Todo texto que no llegue al mínimo. Lo que no declara color propio hereda lo
+ * que el `body` pinta —hueso de fondo, tinta de letra—, así que esos son los
+ * valores por defecto. Suponer blanco aprobaría textos que sobre el fondo de
+ * verdad no llegan, y el fondo de verdad es el que ve quien juega.
  */
 export function hallazgosDeContraste(raiz: Element, minimo = MINIMO_AA): Hallazgo[] {
   const hallazgos: Hallazgo[] = [];
@@ -116,8 +118,8 @@ export function hallazgosDeContraste(raiz: Element, minimo = MINIMO_AA): Hallazg
     // Un icono marcado como decorativo no se lee: no tiene que contrastar.
     if (elemento.closest('[aria-hidden="true"]') !== null) continue;
 
-    const color = heredado(elemento, "text") ?? NEGRO;
-    const fondo = heredado(elemento, "bg") ?? BLANCO;
+    const color = heredado(elemento, "text") ?? PALETA.tinta;
+    const fondo = heredado(elemento, "bg") ?? PALETA.hueso;
     const razon = contraste(color, fondo);
     if (razon < minimo) {
       const texto = (elemento.textContent ?? "").trim().slice(0, 40);

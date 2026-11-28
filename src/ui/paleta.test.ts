@@ -37,13 +37,4 @@ describe("la paleta", () => {
     for (const hex of Object.values(PALETA)) expect(hex).toMatch(/^#[0-9a-f]{6}$/);
   });
 
-  /**
-   * `informeDeContraste` toma el blanco como fondo por defecto porque el hueso
-   * vive en `body`, fuera del árbol que pintan las pruebas. Eso solo es honesto
-   * mientras el hueso sea casi tan claro como el blanco: si se oscureciera, la
-   * prueba estaría aprobando textos contra un fondo que nadie ve.
-   */
-  it("el hueso es casi tan claro como el blanco, que es el fondo que la prueba supone", () => {
-    expect(luminancia(PALETA.hueso)).toBeGreaterThan(0.9 * luminancia("#ffffff"));
-  });
 });

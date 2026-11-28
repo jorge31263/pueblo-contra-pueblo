@@ -142,10 +142,19 @@ nombre que no esté en la paleta, y hay una prueba que lo comprueba.
 Las combinaciones que el diseño usa de verdad están medidas una a una en
 `src/ui/paleta.test.ts`. El margen más corto es el tono `apagado` —la
 provincia, los metadatos y el pie— que sobre el fondo de la tarjeta ganadora
-da **5,29:1**. El fondo de la página, `hueso`, vive en el `body` y queda fuera
-del árbol que pintan las pruebas, así que `informeDeContraste` mide contra
-blanco; eso solo es honesto mientras el hueso siga siendo casi tan claro como
-el blanco, y hay una prueba de guardia que falla si alguien lo oscurece.
+da **4,65:1**.
+
+`informeDeContraste` mide contra el fondo de la página y no contra blanco. Lo
+hacía antes, y aprobaba textos que sobre el fondo de verdad no llegan: el
+`slate-500` de la paleta anterior da 4,76:1 sobre blanco y 4,32:1 sobre el
+fondo que pinta el `body`. Lo que no declara color propio hereda lo que pone
+el `body`, así que eso es lo que se supone: `hueso` de fondo y `tinta` de
+letra.
+
+El fondo no es un off-white cálido a propósito. El detector de anti-patrones
+que corre al publicar rechaza el crema y el beige por ser el tono al que se
+recurre por reflejo, y tenía razón: el primer intento de este rediseño lo usó
+y no pasó de la revisión.
 
 ### Cómo se sujeta
 

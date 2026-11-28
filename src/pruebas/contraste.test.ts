@@ -24,7 +24,7 @@ describe("colorDeClase", () => {
 
   it("resuelve un color de la paleta propia", () => {
     expect(colorDeClase("text-bosque", "text")).toBe("#1f4d3f");
-    expect(colorDeClase("bg-hueso", "bg")).toBe("#fbf7f0");
+    expect(colorDeClase("bg-hueso", "bg")).toBe("#f2f4f6");
   });
 
   it("sigue resolviendo la paleta de Tailwind, que no se va de golpe", () => {
@@ -76,11 +76,26 @@ describe("hallazgosDeContraste", () => {
   it("delata un gris que no llega al mínimo", () => {
     const hallazgos = hallazgosDeContraste(pintar('<p class="text-slate-400">Fuentes</p>'));
     expect(hallazgos).toHaveLength(1);
-    expect(hallazgos[0]).toMatchObject({ texto: "Fuentes", color: "#94a3b8", razon: 2.56 });
+    expect(hallazgos[0]).toMatchObject({ texto: "Fuentes", color: "#94a3b8", razon: 2.33 });
   });
 
-  it("acepta el mismo texto un tono más oscuro", () => {
-    expect(hallazgosDeContraste(pintar('<p class="text-slate-500">Fuentes</p>'))).toEqual([]);
+  /**
+   * El fondo de la página no es blanco, y suponerlo aprueba textos que sobre
+   * el fondo de verdad no llegan: `neutral-500` da 4,74:1 sobre blanco y
+   * 4,30:1 sobre el hueso que pinta el `body`.
+   */
+  it("mide contra el fondo de la página, no contra el blanco", () => {
+    expect(hallazgosDeContraste(pintar('<p class="text-neutral-500">Fuentes</p>'))).toHaveLength(1);
+  });
+
+  /**
+   * El gris secundario del juego es `apagado`, que sobre el fondo de la página
+   * da 5,20:1. El `slate-500` que se usaba antes se queda en 4,32:1 contra ese
+   * mismo fondo: cumplía sobre blanco, y el blanco no es lo que hay detrás.
+   */
+  it("acepta el mismo texto en el gris de la paleta", () => {
+    expect(hallazgosDeContraste(pintar('<p class="text-apagado">Fuentes</p>'))).toEqual([]);
+    expect(hallazgosDeContraste(pintar('<p class="text-slate-500">Fuentes</p>'))).toHaveLength(1);
   });
 
   it("hereda el fondo del antepasado que lo pone", () => {
