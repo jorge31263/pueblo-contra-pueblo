@@ -4,12 +4,12 @@ const AVISOS = "https://github.com/jorge31263/pueblo-contra-pueblo";
 const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement";
 
 /**
- * El nombre del titular no está puesto a propósito: publicarlo es decisión de
- * quien lo mantiene, no de este fichero, y una dirección publicada ya no se
- * despublica. Mientras valga `undefined`, el texto habla de "una persona a
- * título particular", que es cierto. Poner aquí el nombre lo cambia todo.
+ * El titular va con nombre porque así lo quiere quien mantiene el juego, y
+ * porque es el mismo que firma los commits y el LICENSE. Si algún día hay que
+ * quitarlo, basta con volver a `undefined`: el texto pasa a decir "una persona
+ * a título particular", que también es cierto, y no se queda un hueco.
  */
-const TITULAR: string | undefined = undefined;
+const TITULAR: string | undefined = "Jorge Landa Basterra";
 
 const ACTUALIZADO = "28 de noviembre de 2026";
 

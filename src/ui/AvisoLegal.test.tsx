@@ -51,6 +51,15 @@ describe("AvisoLegal", () => {
     expect(texto).not.toMatch(/undefined|\[|TODO|XXX/);
   });
 
+  /**
+   * El titular se publica a petición de quien mantiene el juego. Si alguien
+   * lo vacía, el aviso vuelve a hablar de "una persona" sin que se note.
+   */
+  it("dice quién lo mantiene, con nombre", async () => {
+    const texto = await abrir();
+    expect(texto).toMatch(/Jorge Landa Basterra/);
+  });
+
   it("dice con qué licencia está el código", async () => {
     const texto = await abrir();
     expect(texto).toMatch(/licencia MIT/i);
