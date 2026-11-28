@@ -20,6 +20,11 @@
    */
   body {
     text-wrap: pretty;
+    /*
+     * El fondo va aquí y no pantalla por pantalla: al rebotar el scroll en el
+     * móvil asomaría una franja blanca por debajo del contenido.
+     */
+    @apply bg-hueso text-tinta;
   }
 
   /*
