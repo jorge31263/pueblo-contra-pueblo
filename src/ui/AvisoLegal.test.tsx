@@ -51,6 +51,20 @@ describe("AvisoLegal", () => {
     expect(texto).not.toMatch(/undefined|\[|TODO|XXX/);
   });
 
+  it("dice con qué licencia está el código", async () => {
+    const texto = await abrir();
+    expect(texto).toMatch(/licencia MIT/i);
+  });
+
+  /**
+   * El aviso nombra la licencia del código. Si el LICENSE del repositorio
+   * cambiara de licencia, el aviso estaría diciendo otra cosa.
+   */
+  it("la licencia que nombra es la que hay en el repositorio", () => {
+    const licencia = readFileSync(resolve(process.cwd(), "LICENSE"), "utf8");
+    expect(licencia).toMatch(/^MIT License/);
+  });
+
   it("dice dónde escribir", async () => {
     await abrir();
     expect(screen.getByRole("link", { name: /issues|escrib|cuéntam/i })).toHaveAttribute(

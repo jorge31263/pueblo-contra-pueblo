@@ -59,6 +59,8 @@ No hay servidor ni base de datos. El catálogo viaja como un JSON estático, las
 
 ## Fuentes y licencia
 
+El código es [MIT](LICENSE): se puede copiar, cambiar y reutilizar citando la procedencia. Los datos no van en ese paquete, tienen la suya.
+
 Obra derivada de NGMEP CC-BY 4.0 ign.es
 
 Cifras de población del [INE](https://www.ine.es). Altitud y extensión del [Instituto Geográfico Nacional](https://www.ign.es).

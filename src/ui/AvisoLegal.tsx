@@ -11,7 +11,7 @@ const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-polici
  */
 const TITULAR: string | undefined = undefined;
 
-const ACTUALIZADO = "24 de noviembre de 2026";
+const ACTUALIZADO = "28 de noviembre de 2026";
 
 export function AvisoLegal() {
   return (
@@ -67,6 +67,10 @@ export function AvisoLegal() {
         Nomenclátor Geográfico del IGN, publicado con licencia CC-BY 4.0: esto es obra derivada
         de NGMEP CC-BY 4.0 ign.es. Los datos son los oficiales, lo que no garantiza que sean
         exactos, y el juego no sirve como fuente para nada serio.
+      </p>
+      <p>
+        El código del juego, que es otra cosa que los datos, se publica con licencia MIT: se
+        puede copiar, cambiar y reutilizar citando de dónde sale.
       </p>
 
       <h3 className="pt-2 font-semibold text-slate-900">Responsabilidad</h3>
