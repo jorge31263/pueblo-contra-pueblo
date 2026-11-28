@@ -47,8 +47,10 @@ export function colorDeClase(clase: string, prefijo: Prefijo): string | null {
   // un `slate-500`. Lo que no esté aquí tal cual escrito sigue su camino y
   // acaba devolviendo null, que es lo que hace que un nombre mal escrito se
   // mida contra el negro por defecto en vez de colarse sin medir.
-  const propio = (PALETA as Record<string, string | undefined>)[resto];
-  if (propio !== undefined) return propio;
+  // `hasOwn` y no un acceso a secas: `constructor` o `toString` están en todo
+  // objeto sin que nadie los ponga, y devolverían una función donde se espera
+  // un color.
+  if (Object.hasOwn(PALETA, resto)) return (PALETA as Record<string, string>)[resto]!;
 
   const partes = /^([a-z]+)-(\d{2,3})$/.exec(resto);
   if (partes === null) return null;
