@@ -307,3 +307,30 @@ describe("PantallaRonda: contraste", () => {
     expect(informeDeContraste(container)).toBe("");
   });
 });
+
+/**
+ * `text-3xl` → 3, `text-xl` → 1. jsdom no calcula tamaños reales, así que se
+ * compara la clase, que es de donde salen.
+ */
+const ESCALA = ["xl", "2xl", "3xl", "4xl", "5xl", "6xl", "7xl"];
+const tamano = (elemento: Element): number => {
+  const clase = [...elemento.classList].find((c) => /^text-\d?xl$/.test(c));
+  return ESCALA.indexOf(clase?.slice("text-".length) ?? "");
+};
+
+describe("PantallaRonda: jerarquía", () => {
+  /**
+   * El motivo del rediseño: la cifra es el momento del juego, y tiene que
+   * mandar en la pantalla. Si algún día alguien agranda la pregunta, esto lo
+   * delata.
+   */
+  it("la cifra revelada es mayor que la pregunta", async () => {
+    const usuario = conRelojesFalsos();
+    pintar();
+    await usuario.click(screen.getByRole("button", { name: /Pedraza/ }));
+    // El Contador pinta un <span> suelto dentro del <span> que lleva el tamaño.
+    const cifra = (await screen.findByText(/1066 m/)).parentElement!;
+    const pregunta = screen.getByRole("heading", { level: 1 });
+    expect(tamano(cifra)).toBeGreaterThan(tamano(pregunta));
+  });
+});

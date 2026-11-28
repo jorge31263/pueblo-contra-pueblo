@@ -21,26 +21,33 @@ type Props = {
  */
 export function TarjetaPueblo({ pueblo, metrica, revelado, elegido, gana, onElegir }: Props) {
   const borde = !revelado
-    ? "border-slate-300 hover:border-slate-900 hover:bg-slate-50"
+    ? "border-linea bg-papel hover:border-bosque"
     : gana
-      ? "border-emerald-600 bg-emerald-50"
-      : "border-slate-300 bg-slate-50";
+      ? "border-bosque bg-brote"
+      : "border-linea bg-papel";
 
   return (
     <button
       type="button"
       onClick={() => !revelado && onElegir()}
       aria-disabled={revelado}
-      className={`flex min-h-44 flex-1 flex-col items-center justify-center gap-1 rounded-2xl border-2 p-6 text-center transition-colors focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${borde}`}
+      className={`flex min-h-44 flex-1 flex-col items-center justify-center gap-1 rounded-2xl border p-6 text-center transition-colors focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-bosque ${borde}`}
     >
-      <span className="text-2xl font-semibold text-slate-900">{pueblo.nombre}</span>
-      <span className="text-sm text-slate-500">{pueblo.provincia}</span>
+      <span className="font-titular text-2xl font-semibold text-tinta">{pueblo.nombre}</span>
+      <span className="text-sm text-apagado">{pueblo.provincia}</span>
       {revelado && (
-        <span className="mt-3 text-xl font-bold tabular-nums text-slate-900">
+        <span
+          // La cifra manda en la pantalla: es el momento del juego.
+          className={`mt-3 text-4xl font-bold tabular-nums tracking-tight sm:text-5xl ${
+            gana ? "text-bosque" : "text-suave"
+          }`}
+        >
           <Contador valor={pueblo[metrica]} metrica={metrica} />
         </span>
       )}
-      {revelado && elegido && <span className="text-xs uppercase text-slate-500">tu elección</span>}
+      {revelado && elegido && (
+        <span className="mt-1 text-xs uppercase tracking-wide text-apagado">tu elección</span>
+      )}
     </button>
   );
 }

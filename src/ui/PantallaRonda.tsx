@@ -97,7 +97,7 @@ export function PantallaRonda({
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
       <div className="flex items-center justify-center gap-4">
-        <p className="text-sm font-medium uppercase tracking-wide text-slate-500">Racha {racha}</p>
+        <p className="text-sm font-medium uppercase tracking-wide text-apagado">Racha {racha}</p>
         {segundos !== undefined && (
           <p
             role="timer"
@@ -107,7 +107,7 @@ export function PantallaRonda({
             aria-live="off"
             aria-label={`Quedan ${restan} segundos`}
             className={`tabular-nums text-sm font-bold ${
-              restan <= SEGUNDOS_DE_AVISO ? "text-rose-600" : "text-slate-500"
+              restan <= SEGUNDOS_DE_AVISO ? "text-teja" : "text-apagado"
             }`}
           >
             {restan}s
@@ -128,7 +128,7 @@ export function PantallaRonda({
       <p aria-live="polite" className="sr-only">
         {`Ronda ${racha + 1}. ${etiquetaMetrica(ronda.metrica)} ${ronda.par[0].nombre}, ${ronda.par[0].provincia}, o ${ronda.par[1].nombre}, ${ronda.par[1].provincia}.`}
       </p>
-      <h1 className="text-center text-2xl font-bold text-slate-900 sm:text-3xl">
+      <h1 className="text-center font-titular text-2xl font-semibold text-tinta sm:text-3xl">
         {etiquetaMetrica(ronda.metrica)}
       </h1>
 
@@ -149,9 +149,9 @@ export function PantallaRonda({
       <p aria-live="polite" className="min-h-8 text-center text-lg font-semibold">
         {revelado &&
           (acierto ? (
-            <span className="text-emerald-700">✓ Correcto</span>
+            <span className="text-bosque">✓ Correcto</span>
           ) : (
-            <span className="text-rose-700">✗ Fallo</span>
+            <span className="text-teja">✗ Fallo</span>
           ))}
       </p>
 
@@ -159,14 +159,14 @@ export function PantallaRonda({
         <button
           type="button"
           onClick={() => onElegir(eleccion)}
-          className="mx-auto rounded-full bg-slate-900 px-6 py-3 font-semibold text-white"
+          className="mx-auto rounded-xl bg-bosque px-6 py-3 font-semibold text-hueso"
         >
           Ver resultado
         </button>
       )}
 
       {!revelado && (
-        <p className="text-center text-sm text-slate-500">
+        <p className="text-center text-sm text-apagado">
           Toca el que creas que gana. Con teclado, las flechas ← →
         </p>
       )}
@@ -177,7 +177,7 @@ export function PantallaRonda({
         <button
           type="button"
           onClick={onDejarlo}
-          className="mx-auto text-sm text-slate-500 underline hover:text-slate-900"
+          className="mx-auto text-sm text-apagado underline hover:text-bosque"
         >
           Dejar la partida
         </button>
