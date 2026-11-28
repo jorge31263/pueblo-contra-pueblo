@@ -22,20 +22,22 @@ export function PantallaInicio({
 }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-4 py-12 text-center">
-      <h1 className="text-4xl font-bold text-slate-900">Pueblo contra pueblo</h1>
-      <p className="text-lg text-slate-600">
+      <h1 className="font-titular text-4xl font-semibold text-tinta sm:text-5xl">
+        Pueblo contra pueblo
+      </h1>
+      <p className="text-lg text-suave">
         Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas.
       </p>
 
       {diarioJugado ? (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-amber-900">
+        <p className="rounded-xl bg-aviso px-4 py-3 text-tinta">
           Ya has jugado el reto de hoy. Vuelve mañana, o sigue en el modo libre.
         </p>
       ) : (
         <button
           type="button"
           onClick={onJugarDiario}
-          className="w-full rounded-full bg-slate-900 px-6 py-4 text-lg font-semibold text-white"
+          className="w-full rounded-xl bg-bosque px-6 py-4 text-lg font-semibold text-hueso"
         >
           Jugar el reto de hoy
         </button>
@@ -44,19 +46,23 @@ export function PantallaInicio({
       <button
         type="button"
         onClick={onJugarLibre}
-        className="w-full rounded-full border-2 border-slate-900 px-6 py-4 text-lg font-semibold text-slate-900"
+        className="w-full rounded-xl border border-linea bg-papel px-6 py-4 text-lg font-semibold text-bosque"
       >
         Modo libre
       </button>
 
-      <dl className="flex gap-8 text-sm text-slate-500">
+      <dl className="flex w-full justify-center gap-10 border-t border-linea pt-6 text-xs uppercase tracking-wide text-apagado">
         <div>
           <dt>Mejor racha en el reto</dt>
-          <dd className="text-2xl font-bold text-slate-900">{mejorDiario}</dd>
+          <dd className="mt-1 text-3xl font-bold tabular-nums tracking-normal text-tinta">
+            {mejorDiario}
+          </dd>
         </div>
         <div>
           <dt>Mejor racha libre</dt>
-          <dd className="text-2xl font-bold text-slate-900">{mejorLibre}</dd>
+          <dd className="mt-1 text-3xl font-bold tabular-nums tracking-normal text-tinta">
+            {mejorLibre}
+          </dd>
         </div>
       </dl>
 
