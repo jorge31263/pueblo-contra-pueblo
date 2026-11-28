@@ -3,7 +3,7 @@ import { render, screen, cleanup, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App.js";
 import { catalogoPrueba } from "./dominio/fixtures/catalogo-prueba.js";
-import { marcarRetoDiarioJugado } from "./almacenamiento.js";
+import { marcarRetoDiarioJugado, guardarMejorRacha } from "./almacenamiento.js";
 import { semillaDelDia } from "./dominio/semilla.js";
 import { nuevaPartida } from "./dominio/partida.js";
 import { MILISEGUNDOS_DE_REVELADO, SEGUNDOS_POR_RONDA } from "./dominio/parametros.js";
@@ -175,6 +175,32 @@ describe("App: la mejor racha se relee al volver al inicio", () => {
     const racha = Number(screen.getByText(/^\d+$/).textContent);
     await usuario.click(screen.getByRole("button", { name: /volver al inicio/i }));
     expect(screen.getByText("Mejor racha libre").nextElementSibling).toHaveTextContent(String(racha));
+  });
+});
+
+/**
+ * Lo guardado se actualiza al terminar la partida, así que leerlo entonces
+ * para la pantalla de resumen convierte la primera partida en su propio
+ * récord. El fallo vivía en ese cableado, no en la pantalla: tiene que
+ * comprobarse jugando de verdad.
+ */
+describe("App: el récord en la primera partida", () => {
+  it("no felicita por un récord cuando no hay nada anterior", async () => {
+    const usuario = pintar();
+    await usuario.click(screen.getByRole("button", { name: /modo libre/i }));
+    await perder(usuario);
+    expect(screen.getByText(/aciertos? seguidos?/)).toBeInTheDocument();
+    expect(screen.queryByText(/mejor racha/i)).not.toBeInTheDocument();
+  });
+
+  it("y con una racha guardada sí, que ya hay con qué comparar", async () => {
+    // Sembrada a mano y no jugando una primera partida: `perder` puede acabar
+    // en racha 0, y entonces no habría récord anterior que enseñar.
+    guardarMejorRacha("libre", 3);
+    const usuario = pintar();
+    await usuario.click(screen.getByRole("button", { name: /modo libre/i }));
+    await perder(usuario);
+    expect(screen.getByText(/mejor racha/i)).toBeInTheDocument();
   });
 });
 

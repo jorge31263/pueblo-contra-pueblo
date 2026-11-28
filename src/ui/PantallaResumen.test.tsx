@@ -16,7 +16,7 @@ const pintar = (props: Partial<Parameters<typeof PantallaResumen>[0]> = {}) =>
     <PantallaResumen
       fuentes={{ generadoEl: "2026-11-21", padron: "2025-01", ngmep: "2026-10" }}
       racha={7}
-      mejor={9}
+      mejorAnterior={9}
       modo="diario"
       semilla="20261126"
       url="https://ejemplo.es/"
@@ -61,4 +61,32 @@ describe("PantallaResumen: contraste", () => {
       expect(informeDeContraste(panel)).toBe("");
     },
   );
+});
+
+/**
+ * La frase de la mejor racha compara con lo que había antes de esta partida.
+ * En la primera no hay nada con qué comparar: felicitar por un récord de 2
+ * cuando es el único que existe suena a broma.
+ */
+describe("PantallaResumen: la mejor racha", () => {
+  it("no dice nada de récords en la primera partida", () => {
+    pintar({ racha: 2, mejorAnterior: 0 });
+    expect(screen.getByText(/aciertos seguidos/)).toBeInTheDocument();
+    expect(screen.queryByText(/mejor racha/i)).not.toBeInTheDocument();
+  });
+
+  it("canta el récord cuando hay uno anterior al que ganarle", () => {
+    pintar({ racha: 8, mejorAnterior: 5 });
+    expect(screen.getByText(/es tu mejor racha/)).toBeInTheDocument();
+  });
+
+  it("también cuando lo iguala", () => {
+    pintar({ racha: 5, mejorAnterior: 5 });
+    expect(screen.getByText(/es tu mejor racha/)).toBeInTheDocument();
+  });
+
+  it("y si no llega, recuerda cuál es", () => {
+    pintar({ racha: 3, mejorAnterior: 9 });
+    expect(screen.getByText(/tu mejor racha es 9/)).toBeInTheDocument();
+  });
 });

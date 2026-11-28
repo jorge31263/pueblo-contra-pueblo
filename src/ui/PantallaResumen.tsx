@@ -10,7 +10,12 @@ import type { Fuentes } from "../catalogo.js";
 type Props = {
   fuentes: Fuentes;
   racha: number;
-  mejor: number;
+  /**
+   * La mejor racha ANTES de esta partida, no después. Leída después, la
+   * primera partida siempre es su propio récord y el juego te felicita por
+   * haber hecho 2 cuando no hay nada con qué comparar.
+   */
+  mejorAnterior: number;
   modo: Modo;
   semilla: string;
   url: string;
@@ -23,7 +28,7 @@ type Props = {
 /** El final de la partida, con la ronda que la cerró a la vista. */
 export function PantallaResumen({
   fuentes,
-  racha, mejor, modo, semilla, url, ronda, porTiempo, onOtraVez, onInicio,
+  racha, mejorAnterior, modo, semilla, url, ronda, porTiempo, onOtraVez, onInicio,
 }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-4 py-12 text-center">
@@ -32,8 +37,8 @@ export function PantallaResumen({
       <p className="text-7xl font-bold tabular-nums tracking-tight text-bosque">{racha}</p>
       <p className="text-suave">
         {racha === 1 ? "acierto seguido" : "aciertos seguidos"}
-        {mejor > racha && ` · tu mejor racha es ${mejor}`}
-        {mejor === racha && racha > 0 && " · es tu mejor racha"}
+        {mejorAnterior > racha && ` · tu mejor racha es ${mejorAnterior}`}
+        {mejorAnterior > 0 && racha >= mejorAnterior && " · es tu mejor racha"}
       </p>
 
       <div className="w-full rounded-xl border border-linea bg-papel p-4 text-sm text-suave">
