@@ -24,7 +24,7 @@
 
 Lo que el spec exige pero ninguna prueba de hoy vigila:
 
-1. **Los paneles de texto abiertos** (Cómo se juega, De dónde salen los datos, Aviso legal) no los mide ninguna prueba de contraste: el comentario de `PantallaInicio.test.tsx` lo dice explícitamente. → prueba en la Tarea 7.
+1. ~~**Los paneles de texto abiertos** no los mide ninguna prueba de contraste.~~ **Falso, comprobado en la revisión final:** `PantallaInicio.test.tsx` y `PantallaResumen.test.tsx` ya abrían los tres paneles y medían su contraste antes de esta rama. El comentario que se citaba dice justo lo contrario: que el detector del despliegue no ve los paneles abiertos y que *por eso* se miden ahí. Las pruebas que añadió la Tarea 7 miden un poco más (incluyen el botón que abre el panel), pero no cerraban ningún hueco.
 2. **El pie** (`Pie.tsx`) tampoco, y va en el tono más apagado de la paleta, que es el que menos margen tiene. → prueba en la Tarea 7.
 3. **La pantalla de error de `main.tsx`** (no he podido cargar los pueblos) no la mide nada y también cambia de color. → prueba en la Tarea 7.
 4. **Un nombre de color mal escrito** (`text-bosqu`) debe devolver `null` y, por tanto, medirse contra el negro por defecto en vez de colarse sin medir. Es el modo de fallo que vuelve la prueba decorativa. → prueba en la Tarea 1.

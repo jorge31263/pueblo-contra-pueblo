@@ -16,13 +16,24 @@ const NEGRO = "#000000";
 /** Mínimo de la WCAG 2.1 nivel AA para texto. */
 export const MINIMO_AA = 4.5;
 
+/**
+ * Mínimo de la WCAG 2.1 (1.4.11) para lo que no son letras: el borde de un
+ * control, que es lo único que dice que se puede pulsar. Esto no lo mide
+ * `informeDeContraste`, que solo recorre texto; se comprueba a mano donde un
+ * botón se queda sin fondo.
+ */
+export const MINIMO_NO_TEXTO = 3;
+
 type Familia = Record<string, string>;
+
+/** Las tres cosas que un color puede pintar aquí. */
+export type Prefijo = "text" | "bg" | "border";
 
 /**
  * `text-slate-500` → `#64748b`. Devuelve null para todo lo que no sea un
  * color: `text-sm`, `text-center` y `text-6xl` también empiezan por `text-`.
  */
-export function colorDeClase(clase: string, prefijo: "text" | "bg"): string | null {
+export function colorDeClase(clase: string, prefijo: Prefijo): string | null {
   // Un `hover:` o un `focus:` no pintan la pantalla en reposo, que es lo que
   // se mide aquí.
   if (clase.includes(":")) return null;
@@ -69,7 +80,7 @@ export function contraste(uno: string, otro: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-function heredado(elemento: Element, prefijo: "text" | "bg"): string | null {
+function heredado(elemento: Element, prefijo: Prefijo): string | null {
   for (let nodo: Element | null = elemento; nodo !== null; nodo = nodo.parentElement) {
     for (const clase of Array.from(nodo.classList)) {
       const color = colorDeClase(clase, prefijo);

@@ -32,6 +32,15 @@ describe("colorDeClase", () => {
   });
 
   /**
+   * El borde de un control es lo único que dice que se puede pulsar, y la WCAG
+   * le pide 3:1. Para medirlo hay que poder resolverlo igual que un texto.
+   */
+  it("resuelve también el color de un borde", () => {
+    expect(colorDeClase("border-bosque", "border")).toBe("#1f4d3f");
+    expect(colorDeClase("border-2", "border")).toBeNull();
+  });
+
+  /**
    * El modo de fallo que vuelve decorativa toda esta prueba: un nombre mal
    * escrito que se diera por bueno pasaría sin medirse.
    */

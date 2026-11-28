@@ -2,7 +2,14 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { PantallaInicio } from "./PantallaInicio.js";
-import { informeDeContraste, MINIMO_AA } from "../pruebas/contraste.js";
+import {
+  informeDeContraste,
+  colorDeClase,
+  contraste,
+  MINIMO_AA,
+  MINIMO_NO_TEXTO,
+} from "../pruebas/contraste.js";
+import { PALETA } from "./paleta.js";
 
 afterEach(cleanup);
 
@@ -48,4 +55,27 @@ describe("PantallaInicio: contraste", () => {
       expect(informeDeContraste(panel)).toBe("");
     },
   );
+});
+
+/** El color de borde de un elemento, resuelto contra la paleta. */
+const colorDelBorde = (elemento: Element): string | null => {
+  for (const clase of Array.from(elemento.classList)) {
+    const color = colorDeClase(clase, "border");
+    if (color !== null) return color;
+  }
+  return null;
+};
+
+/**
+ * Un botón fantasma no tiene fondo: su borde es lo único que dice que se puede
+ * pulsar. La WCAG 2.1 le pide 3:1 (1.4.11, elementos no textuales), y eso
+ * `informeDeContraste` no lo mira, porque solo mide letras.
+ */
+describe("PantallaInicio: los bordes que hacen de control", () => {
+  it(`el botón de modo libre tiene un borde que llega a ${MINIMO_NO_TEXTO}:1`, () => {
+    pintar();
+    const borde = colorDelBorde(screen.getByRole("button", { name: /modo libre/i }));
+    expect(borde).not.toBeNull();
+    expect(contraste(borde!, PALETA.hueso)).toBeGreaterThanOrEqual(MINIMO_NO_TEXTO);
+  });
 });

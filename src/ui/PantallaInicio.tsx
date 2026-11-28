@@ -46,7 +46,7 @@ export function PantallaInicio({
       <button
         type="button"
         onClick={onJugarLibre}
-        className="w-full rounded-xl border border-linea bg-papel px-6 py-4 text-lg font-semibold text-bosque"
+        className="w-full rounded-xl border-2 border-bosque bg-papel px-6 py-4 text-lg font-semibold text-bosque"
       >
         Modo libre
       </button>

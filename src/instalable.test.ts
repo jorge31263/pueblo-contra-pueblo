@@ -53,6 +53,34 @@ describe("index.html", () => {
   it("tiñe la barra del sistema del color del juego", () => {
     expect(html).toMatch(new RegExp(`<meta[^>]+name="theme-color"[^>]+content="${PALETA.hueso}"`));
   });
+
+  /**
+   * El `index.html` se pinta antes de que exista la hoja de estilos, así que
+   * sus colores van escritos a mano y no pueden salir de una clase. Lo que sí
+   * puede es comprobarse: si no, el día que cambie la paleta el arranque se
+   * queda con los colores de un diseño que ya no existe, y nadie se entera
+   * porque ninguna prueba mira aquí.
+   */
+  it("arranca sobre el hueso de la paleta, no sobre blanco", () => {
+    expect(html).toContain(`background: ${PALETA.hueso}`);
+  });
+
+  it("escribe el «cargando» en el gris de la paleta", () => {
+    expect(html).toContain(`color: ${PALETA.apagado}`);
+  });
+
+  it("y el aviso de que hace falta JavaScript, en la tinta de la paleta", () => {
+    expect(html).toContain(`color: ${PALETA.tinta}`);
+  });
+
+  /**
+   * `black-translucent` pinta los glifos del sistema en blanco y deja que la
+   * página se meta por debajo. Sobre un fondo hueso eso es la hora y la
+   * batería en blanco sobre casi blanco: ilegibles en la app instalada.
+   */
+  it("no pide la barra de estado clara sobre un fondo que no lo es", () => {
+    expect(html).toMatch(/apple-mobile-web-app-status-bar-style"\s+content="default"/);
+  });
 });
 
 /**
