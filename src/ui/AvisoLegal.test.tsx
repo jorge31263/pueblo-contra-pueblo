@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { informeDeContraste, MINIMO_AA } from "../pruebas/contraste.js";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { AvisoLegal } from "./AvisoLegal.js";
@@ -108,5 +109,19 @@ describe("la promesa de no llamar a terceros", () => {
     const externos = /(?:src|href)\s*=\s*["']https?:\/\/|@import\s+(?:url\()?["']?https?:\/\//gi;
     expect(html.match(externos)).toBeNull();
     expect(css.match(externos)).toBeNull();
+  });
+});
+
+/**
+ * El panel abierto tapa el juego y nadie lo medía: las pruebas de las
+ * pantallas solo ven la forma con la que cargan, y un panel cerrado no pinta
+ * una letra.
+ */
+describe("AvisoLegal: contraste", () => {
+  it(`todo el texto del panel abierto llega al mínimo AA de ${MINIMO_AA}:1`, async () => {
+    const usuario = userEvent.setup();
+    const { container } = render(<AvisoLegal />);
+    await usuario.click(screen.getByRole("button", { name: /aviso legal/i }));
+    expect(informeDeContraste(container)).toBe("");
   });
 });

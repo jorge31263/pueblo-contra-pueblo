@@ -28,11 +28,11 @@ export function BotonCompartir({ resultado }: { resultado: Resultado }) {
       <button
         type="button"
         onClick={() => void compartir()}
-        className="rounded-full bg-slate-900 px-6 py-3 font-semibold text-white"
+        className="rounded-xl bg-bosque px-6 py-3 font-semibold text-hueso"
       >
         Compartir la racha
       </button>
-      <p aria-live="polite" className="min-h-5 text-sm text-slate-500">
+      <p aria-live="polite" className="min-h-5 text-sm text-apagado">
         {aviso}
       </p>
     </div>

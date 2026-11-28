@@ -129,15 +129,23 @@ cumpliría la norma y seguiría leyéndose mal al sol, que es donde se juega el
 reto diario.
 
 La regla salió de encontrarse con que no se cumplía: `text-slate-400` sobre
-blanco da 2,56:1, y estaba en el pie con las fuentes, en el contador de
-segundos, en el enlace de dejar la partida y en la × de cerrar un panel. El
-gris secundario del juego es `slate-500` (4,76:1 sobre blanco), y los enlaces
-secundarios oscurecen a `slate-900` al pasar por encima.
+blanco daba 2,56:1, y estaba en el pie con las fuentes, en el contador de
+segundos, en el enlace de dejar la partida y en la × de cerrar un panel.
 
-Hay un margen que conviene conocer antes de tocar nada: en la tarjeta del
-ganador revelado la provincia es `slate-500` sobre `emerald-50`, y eso da
-**4,52:1**. Son dos centésimas sobre el mínimo. Oscurecer ese fondo un solo
-paso, a `emerald-100`, lo baja a 4,2:1 y lo incumple.
+**Los colores viven en [`src/ui/paleta.ts`](../src/ui/paleta.ts)**, y de ahí
+los leen dos sitios: la configuración de Tailwind, que genera las clases, y
+`colorDeClase`, que es como la prueba de contraste sabe de qué color es cada
+cosa. Un color escrito suelto en un componente no pasaría por esa prueba: se
+daría por bueno sin medirse. Por eso `colorDeClase` devuelve `null` ante un
+nombre que no esté en la paleta, y hay una prueba que lo comprueba.
+
+Las combinaciones que el diseño usa de verdad están medidas una a una en
+`src/ui/paleta.test.ts`. El margen más corto es el tono `apagado` —la
+provincia, los metadatos y el pie— que sobre el fondo de la tarjeta ganadora
+da **5,29:1**. El fondo de la página, `hueso`, vive en el `body` y queda fuera
+del árbol que pintan las pruebas, así que `informeDeContraste` mide contra
+blanco; eso solo es honesto mientras el hueso siga siendo casi tan claro como
+el blanco, y hay una prueba de guardia que falla si alguien lo oscurece.
 
 ### Cómo se sujeta
 

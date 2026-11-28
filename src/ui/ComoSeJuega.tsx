@@ -35,13 +35,13 @@ export function ComoSeJuega() {
           misma proporción que 400 y 1.200 y no se parecen en nada.
         </p>
         <p>
-          <strong className="font-semibold text-slate-900">El reto de cada día</strong> es
+          <strong className="font-semibold text-tinta">El reto de cada día</strong> es
           el mismo para todo el mundo y tienes un intento. Ahí cada ronda dura{" "}
           {SEGUNDOS_POR_RONDA} segundos, que dan para leer los dos nombres y pensar, y no
           para buscarlo en internet.
         </p>
         <p>
-          <strong className="font-semibold text-slate-900">El modo libre</strong> no lleva
+          <strong className="font-semibold text-tinta">El modo libre</strong> no lleva
           reloj, se juega las veces que quieras y se puede dejar a medias sin perder
           lo que lleves acertado. Cada partida tiene una semilla que puedes
           pasarle a alguien para que le toquen tus mismas rondas.

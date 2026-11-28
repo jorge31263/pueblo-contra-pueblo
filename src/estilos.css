@@ -1,3 +1,11 @@
+/*
+ * Fraunces solo para los titulares, y solo el peso 600 del subconjunto latino:
+ * un fichero, no la familia entera. Viene del paquete instalado y no de un CDN
+ * porque el juego funciona sin conexión, y una fuente que hay que ir a buscar
+ * fuera se queda sin cargar justo cuando más falta hace.
+ */
+@import "@fontsource/fraunces/latin-600.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,6 +20,11 @@
    */
   body {
     text-wrap: pretty;
+    /*
+     * El fondo va aquí y no pantalla por pantalla: al rebotar el scroll en el
+     * móvil asomaría una franja blanca por debajo del contenido.
+     */
+    @apply bg-hueso text-tinta;
   }
 
   /*

@@ -21,6 +21,33 @@ describe("colorDeClase", () => {
   it("ignora los estados, que no pintan la pantalla en reposo", () => {
     expect(colorDeClase("hover:text-slate-900", "text")).toBeNull();
   });
+
+  it("resuelve un color de la paleta propia", () => {
+    expect(colorDeClase("text-bosque", "text")).toBe("#1f4d3f");
+    expect(colorDeClase("bg-hueso", "bg")).toBe("#fbf7f0");
+  });
+
+  it("sigue resolviendo la paleta de Tailwind, que no se va de golpe", () => {
+    expect(colorDeClase("text-slate-500", "text")).toBe("#64748b");
+  });
+
+  /**
+   * El borde de un control es lo único que dice que se puede pulsar, y la WCAG
+   * le pide 3:1. Para medirlo hay que poder resolverlo igual que un texto.
+   */
+  it("resuelve también el color de un borde", () => {
+    expect(colorDeClase("border-bosque", "border")).toBe("#1f4d3f");
+    expect(colorDeClase("border-2", "border")).toBeNull();
+  });
+
+  /**
+   * El modo de fallo que vuelve decorativa toda esta prueba: un nombre mal
+   * escrito que se diera por bueno pasaría sin medirse.
+   */
+  it("devuelve null ante un nombre de la paleta mal escrito", () => {
+    expect(colorDeClase("text-bosqu", "text")).toBeNull();
+    expect(colorDeClase("bg-hues", "bg")).toBeNull();
+  });
 });
 
 describe("contraste", () => {

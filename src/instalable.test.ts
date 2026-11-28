@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { PALETA } from "./ui/paleta.js";
 
 const raiz = process.cwd();
 const leer = (ruta: string) => readFileSync(resolve(raiz, ruta), "utf8");
@@ -50,7 +51,53 @@ describe("index.html", () => {
   });
 
   it("tiñe la barra del sistema del color del juego", () => {
-    expect(html).toMatch(/<meta[^>]+name="theme-color"[^>]+content="#0f172a"/);
+    expect(html).toMatch(new RegExp(`<meta[^>]+name="theme-color"[^>]+content="${PALETA.hueso}"`));
+  });
+
+  /**
+   * El `index.html` se pinta antes de que exista la hoja de estilos, así que
+   * sus colores van escritos a mano y no pueden salir de una clase. Lo que sí
+   * puede es comprobarse: si no, el día que cambie la paleta el arranque se
+   * queda con los colores de un diseño que ya no existe, y nadie se entera
+   * porque ninguna prueba mira aquí.
+   */
+  it("arranca sobre el hueso de la paleta, no sobre blanco", () => {
+    expect(html).toContain(`background: ${PALETA.hueso}`);
+  });
+
+  it("escribe el «cargando» en el gris de la paleta", () => {
+    expect(html).toContain(`color: ${PALETA.apagado}`);
+  });
+
+  it("y el aviso de que hace falta JavaScript, en la tinta de la paleta", () => {
+    expect(html).toContain(`color: ${PALETA.tinta}`);
+  });
+
+  /**
+   * `black-translucent` pinta los glifos del sistema en blanco y deja que la
+   * página se meta por debajo. Sobre un fondo hueso eso es la hora y la
+   * batería en blanco sobre casi blanco: ilegibles en la app instalada.
+   */
+  it("no pide la barra de estado clara sobre un fondo que no lo es", () => {
+    expect(html).toMatch(/apple-mobile-web-app-status-bar-style"\s+content="default"/);
+  });
+});
+
+/**
+ * Instalado en el móvil, el color de la barra y el de la pantalla de arranque
+ * los pone el manifiesto, no el `index.html`. Si los dos se separan, la app
+ * abre con una franja de un diseño anterior y un destello blanco antes de
+ * pintar nada, que es justo lo que no se ve probando en el navegador.
+ */
+describe("el color del juego, en todos los sitios donde está escrito", () => {
+  const manifiesto = JSON.parse(leer("public/manifest.webmanifest"));
+
+  it("el manifiesto tiñe la barra del mismo hueso", () => {
+    expect(manifiesto.theme_color).toBe(PALETA.hueso);
+  });
+
+  it("y arranca sobre ese hueso, no sobre blanco", () => {
+    expect(manifiesto.background_color).toBe(PALETA.hueso);
   });
 });
 

@@ -27,17 +27,17 @@ export function PantallaResumen({
 }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-4 py-12 text-center">
-      <h1 className="text-3xl font-bold text-slate-900">Se acabó</h1>
-      {porTiempo && <p className="text-rose-700">Se te acabó el tiempo</p>}
-      <p className="text-6xl font-bold tabular-nums text-slate-900">{racha}</p>
-      <p className="text-slate-600">
+      <h1 className="font-titular text-4xl font-semibold text-tinta">Se acabó</h1>
+      {porTiempo && <p className="text-teja">Se te acabó el tiempo</p>}
+      <p className="text-7xl font-bold tabular-nums tracking-tight text-bosque">{racha}</p>
+      <p className="text-suave">
         {racha === 1 ? "acierto seguido" : "aciertos seguidos"}
         {mejor > racha && ` · tu mejor racha es ${mejor}`}
         {mejor === racha && racha > 0 && " · es tu mejor racha"}
       </p>
 
-      <div className="w-full rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
-        <p className="mb-2 font-medium text-slate-900">La que te pilló:</p>
+      <div className="w-full rounded-xl border border-linea bg-papel p-4 text-sm text-suave">
+        <p className="mb-2 font-medium text-tinta">La que te pilló:</p>
         {ronda.par.map((pueblo) => (
           <p key={pueblo.id}>
             {pueblo.nombre} ({pueblo.provincia}): {formatearValor(pueblo[ronda.metrica], ronda.metrica)}
@@ -51,12 +51,12 @@ export function PantallaResumen({
         <button
           type="button"
           onClick={onOtraVez}
-          className="w-full rounded-full border-2 border-slate-900 px-6 py-3 font-semibold text-slate-900"
+          className="w-full rounded-xl border-2 border-bosque bg-papel px-6 py-3 font-semibold text-bosque"
         >
           Otra vez
         </button>
       )}
-      <button type="button" onClick={onInicio} className="text-sm text-slate-500 underline">
+      <button type="button" onClick={onInicio} className="text-sm text-apagado underline hover:text-bosque">
         Volver al inicio
       </button>
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
