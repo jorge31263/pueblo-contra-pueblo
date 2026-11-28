@@ -8,6 +8,7 @@
  * paleta de Tailwind, que es de donde salen los colores de verdad.
  */
 import paleta from "tailwindcss/colors";
+import { PALETA } from "../ui/paleta.js";
 
 const BLANCO = "#ffffff";
 const NEGRO = "#000000";
@@ -30,6 +31,13 @@ export function colorDeClase(clase: string, prefijo: "text" | "bg"): string | nu
   const resto = clase.slice(prefijo.length + 1);
   if (resto === "white") return BLANCO;
   if (resto === "black") return NEGRO;
+
+  // La paleta propia va primero y no lleva número, así que no puede chocar con
+  // un `slate-500`. Lo que no esté aquí tal cual escrito sigue su camino y
+  // acaba devolviendo null, que es lo que hace que un nombre mal escrito se
+  // mida contra el negro por defecto en vez de colarse sin medir.
+  const propio = (PALETA as Record<string, string | undefined>)[resto];
+  if (propio !== undefined) return propio;
 
   const partes = /^([a-z]+)-(\d{2,3})$/.exec(resto);
   if (partes === null) return null;
