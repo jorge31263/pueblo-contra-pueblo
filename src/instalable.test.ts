@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { PALETA } from "./ui/paleta.js";
 
 const raiz = process.cwd();
 const leer = (ruta: string) => readFileSync(resolve(raiz, ruta), "utf8");
@@ -50,7 +51,25 @@ describe("index.html", () => {
   });
 
   it("tiñe la barra del sistema del color del juego", () => {
-    expect(html).toMatch(/<meta[^>]+name="theme-color"[^>]+content="#0f172a"/);
+    expect(html).toMatch(new RegExp(`<meta[^>]+name="theme-color"[^>]+content="${PALETA.hueso}"`));
+  });
+});
+
+/**
+ * Instalado en el móvil, el color de la barra y el de la pantalla de arranque
+ * los pone el manifiesto, no el `index.html`. Si los dos se separan, la app
+ * abre con una franja de un diseño anterior y un destello blanco antes de
+ * pintar nada, que es justo lo que no se ve probando en el navegador.
+ */
+describe("el color del juego, en todos los sitios donde está escrito", () => {
+  const manifiesto = JSON.parse(leer("public/manifest.webmanifest"));
+
+  it("el manifiesto tiñe la barra del mismo hueso", () => {
+    expect(manifiesto.theme_color).toBe(PALETA.hueso);
+  });
+
+  it("y arranca sobre ese hueso, no sobre blanco", () => {
+    expect(manifiesto.background_color).toBe(PALETA.hueso);
   });
 });
 
