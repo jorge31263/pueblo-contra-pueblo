@@ -7,7 +7,12 @@ import { ENLACES } from "../enlaces.js";
  */
 export function Pie() {
   return (
-    <footer className="mx-auto max-w-3xl px-4 pb-10 text-center text-xs leading-relaxed text-apagado">
+    /*
+     * La línea y no un hueco: sin ella el pie flotaba a la misma distancia a
+     * la que se separan dos párrafos del juego, y se leía como un bloque más
+     * en vez de como la letra pequeña del final.
+     */
+    <footer className="mx-auto max-w-3xl border-t border-linea px-4 pb-10 pt-8 text-center text-xs leading-relaxed text-apagado">
       <p>
         Habitantes del padrón del{" "}
         <a href="https://www.ine.es" className="underline hover:text-bosque">

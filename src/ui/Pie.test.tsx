@@ -43,3 +43,15 @@ describe("Pie: contraste", () => {
     expect(informeDeContraste(container)).toBe("");
   });
 });
+
+/**
+ * El pie cerraba la página flotando: el mismo hueco que separa dos párrafos
+ * del juego separaba el juego de la letra pequeña, así que no se leía como un
+ * pie sino como un bloque más.
+ */
+describe("Pie: cómo se separa del juego", () => {
+  it("se separa con una línea, no con un hueco", () => {
+    const { container } = render(<Pie />);
+    expect(container.querySelector("footer")!.className).toMatch(/\bborder-t\b/);
+  });
+});
