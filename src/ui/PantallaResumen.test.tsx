@@ -90,3 +90,38 @@ describe("PantallaResumen: la mejor racha", () => {
     expect(screen.getByText(/tu mejor racha es 9/)).toBeInTheDocument();
   });
 });
+
+/**
+ * El reparto del aire: lo que se lee junto va junto. Son clases y no píxeles
+ * porque jsdom no monta la hoja de Tailwind, pero lo que se vigila es lo que
+ * se rompería sin darse cuenta al tocar la pantalla.
+ */
+describe("PantallaResumen: el aire", () => {
+  it("la cifra y lo que dice de qué es van en el mismo bloque", () => {
+    pintar({ racha: 7 });
+    const cifra = screen.getByText("7");
+    const pie = screen.getByText(/aciertos seguidos/);
+    expect(cifra.parentElement).toBe(pie.parentElement);
+    expect(cifra.parentElement?.className).toMatch(/\bgap-1\b/);
+  });
+
+  it("los botones de qué hacer ahora van juntos y más apretados que el resto", () => {
+    pintar({ modo: "libre" });
+    const grupo = screen.getByRole("button", { name: "Otra vez" }).parentElement;
+    expect(grupo?.className).toMatch(/\bgap-3\b/);
+    expect(grupo).toContainElement(screen.getByRole("button", { name: /Volver al inicio/ }));
+  });
+
+  /**
+   * Si la línea del aviso no guardara su sitio vacía, al copiar la racha
+   * aparecería de golpe y empujaría hacia abajo el botón de debajo, justo
+   * después de pulsar y con el dedo todavía encima.
+   */
+  it("la línea del aviso de compartir guarda su sitio aunque esté vacía", () => {
+    pintar();
+    const aviso = document.querySelector('[aria-live="polite"]');
+    expect(aviso).not.toBeNull();
+    expect(aviso?.textContent).toBe("");
+    expect(aviso?.className).toMatch(/\bmin-h-5\b/);
+  });
+});
