@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Una página, un sitemap de una línea. Sin lastmod: una fecha a mano se
+     queda vieja el día siguiente y mentir aquí no sale gratis. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://pueblocontrapueblo.es/</loc>
+  </url>
+</urlset>

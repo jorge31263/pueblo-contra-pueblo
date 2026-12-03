@@ -21,7 +21,7 @@ describe("manifiesto", () => {
   });
 
   it("usa rutas relativas, porque no vive en la raíz del dominio", () => {
-    // En GitHub Pages el juego cuelga de /pueblo-contra-pueblo/.
+    // Relativas aunque ahora viva en la raíz: así funcionan en los dos sitios.
     expect(manifiesto.start_url).toMatch(/^\.?\//);
     expect(manifiesto.scope).toMatch(/^\.?\//);
   });
@@ -239,5 +239,45 @@ describe("la descripción del juego, en los cuatro sitios donde está escrita", 
     ["package.json", () => JSON.parse(leer("package.json")).description],
   ])("%s dice la misma frase", (_, leerla) => {
     expect(leerla()).toBe(DESCRIPCION);
+  });
+});
+
+/**
+ * Un buscador llega sin esperar a que arranque nada. Si lo único que
+ * encuentra es "Cargando pueblos…", eso es todo lo que sabe del juego.
+ */
+describe("lo que lee un buscador sin ejecutar el juego", () => {
+  const html = leer("index.html");
+  const cuerpo = /<body[^>]*>([\s\S]*)<\/body>/.exec(html)?.[1] ?? "";
+  const texto = cuerpo
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  it("el cuerpo cuenta de qué va el juego, no solo que está cargando", () => {
+    expect(texto).toMatch(/municipios|pueblos/i);
+    expect(texto.length).toBeGreaterThan(200);
+  });
+
+  it("se presenta como un juego, con la misma dirección y la misma frase", () => {
+    const crudo = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
+    expect(crudo).toBeDefined();
+    const datos = JSON.parse(crudo ?? "{}");
+    expect(datos["@type"]).toBe("VideoGame");
+    expect(datos.url).toBe(ENLACES.sitio);
+    expect(datos.description).toBe(DESCRIPCION);
+  });
+});
+
+describe("robots y sitemap", () => {
+  it("el robots no cierra la puerta y dice dónde está el sitemap", () => {
+    const robots = leer("public/robots.txt");
+    expect(robots).toMatch(/User-agent: \*/);
+    expect(robots).not.toMatch(/^Disallow: \/$/m);
+    expect(robots).toContain(`${ENLACES.sitio}sitemap.xml`);
+  });
+
+  it("el sitemap lista la portada, con el dominio de verdad", () => {
+    expect(leer("public/sitemap.xml")).toContain(`<loc>${ENLACES.sitio}</loc>`);
   });
 });

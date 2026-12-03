@@ -1,0 +1,5 @@
+# Aquí no hay nada que esconder: una sola página y un JSON con pueblos.
+User-agent: *
+Allow: /
+
+Sitemap: https://pueblocontrapueblo.es/sitemap.xml

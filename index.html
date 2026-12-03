@@ -46,12 +46,49 @@
     <meta property="og:image:alt" content="Dos campanarios de distinta altura sobre fondo verde, con el nombre del juego" />
     <!-- Sin esto Twitter y Slack dibujan un recuadro pequeño al lado del texto. -->
     <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Lo mismo que dicen las etiquetas de arriba, en el formato que entienden
+      los buscadores: esto es un juego que se juega en el navegador y es
+      gratis, no un artículo sobre pueblos. La dirección y la frase salen de
+      src/enlaces.ts, y las pruebas comprueban que no se separen.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Pueblo contra pueblo",
+        "url": "https://pueblocontrapueblo.es/",
+        "description": "Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas.",
+        "image": "https://pueblocontrapueblo.es/vistaprevia-1.png",
+        "inLanguage": "es-ES",
+        "gamePlatform": "Navegador web",
+        "applicationCategory": "GameApplication",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
   </head>
   <body>
+    <!--
+      Esto se ve dos parpadeos, hasta que el juego arranca y lo reemplaza.
+      Está escrito para dos lectores: quien entra con mala cobertura, que al
+      menos sabe qué ha abierto, y los buscadores, que leen el HTML tal cual
+      llega. Sin esto, lo único que Google sabría del juego es "Cargando".
+    -->
     <div id="raiz">
-      <p style="margin: 4rem auto; max-width: 20rem; text-align: center; font-family: system-ui, sans-serif; color: #6e6557">
-        Cargando pueblos…
-      </p>
+      <div style="margin: 4rem auto; max-width: 30rem; padding: 0 1rem; font-family: system-ui, sans-serif; color: #2a2521; line-height: 1.6">
+        <h1 style="font-size: 1.5rem; margin-bottom: 1rem">Pueblo contra pueblo</h1>
+        <p>
+          Dos pueblos en pantalla y una pregunta: ¿cuál tiene más habitantes? ¿Cuál está a más
+          altitud? ¿Cuál ocupa más? Aciertas y sigue otro par. Fallas y se acabó.
+        </p>
+        <p>
+          Se juega con los 7.700 municipios españoles de menos de 20.000 habitantes, con las
+          cifras del padrón del INE y del Nomenclátor Geográfico del IGN. Hay un reto diario,
+          el mismo para todo el mundo, y un modo libre sin límite.
+        </p>
+        <p style="color: #6e6557">Cargando pueblos…</p>
+      </div>
     </div>
     <noscript>
       <p style="margin: 4rem auto; max-width: 24rem; text-align: center; font-family: system-ui, sans-serif; color: #2a2521">
