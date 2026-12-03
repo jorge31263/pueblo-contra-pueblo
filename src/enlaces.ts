@@ -23,13 +23,13 @@ export const DESCRIPCION =
 export const ENLACES = {
   /**
    * Dónde vive el juego publicado. Con barra final, que es como responde
-   * GitHub Pages a la raíz del proyecto.
+   * GitHub Pages a la raíz del dominio.
    *
    * Todo lo demás en este repositorio va en relativo (`base: "./"` en
    * `vite.config.ts`), pero las etiquetas que leen los chats no pueden: un
    * rastreador no tiene desde dónde resolver una ruta relativa.
    */
-  sitio: "https://jorge31263.github.io/pueblo-contra-pueblo/",
+  sitio: "https://pueblocontrapueblo.es/",
   repositorio: REPOSITORIO,
   issues: `${REPOSITORIO}/issues`,
   // HEAD y no main: si algún día la rama se llama de otra forma, GitHub lo

@@ -5,7 +5,7 @@ Al terminar una partida, el juego ofrece compartirla y escribe un mensaje así:
 ```
 Pueblo contra pueblo · 3 de diciembre de 2026
 Racha 3 🟩×3 🟥
-¿Me ganas? https://jorge31263.github.io/pueblo-contra-pueblo/
+¿Me ganas? https://pueblocontrapueblo.es/
 ```
 
 Debajo de ese enlace, WhatsApp, Telegram, Twitter o Slack dibujan una vista

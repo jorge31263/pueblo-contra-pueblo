@@ -209,6 +209,15 @@ describe("cómo se presenta el enlace en un chat", () => {
     }
   });
 
+  /**
+   * El fichero CNAME es lo que hace que GitHub sirva el juego en el dominio.
+   * Si alguien cambia el dominio en un sitio y no en el otro, las etiquetas
+   * que leen los chats apuntarían a una casa donde ya no vive nadie.
+   */
+  it("el CNAME publica el mismo dominio que dicen las etiquetas", () => {
+    expect(leer("public/CNAME").trim()).toBe(new URL(ENLACES.sitio).hostname);
+  });
+
   it("y el README enlaza al mismo sitio", () => {
     expect(leer("README.md")).toContain(ENLACES.sitio);
   });
