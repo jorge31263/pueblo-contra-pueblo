@@ -61,6 +61,15 @@ describe("AvisoLegal", () => {
     expect(texto).toMatch(/Jorge Landa Basterra/);
   });
 
+  /**
+   * Un aviso legal dice de qué web habla. Sale del mismo sitio que las
+   * etiquetas, así que una mudanza de dominio no lo deja mintiendo.
+   */
+  it("dice en qué dirección vive el juego", async () => {
+    const texto = await abrir();
+    expect(texto).toContain(new URL(ENLACES.sitio).hostname);
+  });
+
   it("dice con qué licencia está el código", async () => {
     const texto = await abrir();
     expect(texto).toMatch(/licencia MIT/i);

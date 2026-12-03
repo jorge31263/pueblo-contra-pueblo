@@ -4,7 +4,7 @@
 
 Dos pueblos en pantalla y una pregunta: ¿cuál tiene más habitantes? ¿Cuál está a más altitud? ¿Cuál ocupa más? Aciertas y sigue otro par. Fallas y se acabó.
 
-**[Jugar](https://pueblocontrapueblo.es/)**
+**[Jugar en pueblocontrapueblo.es](https://pueblocontrapueblo.es/)**
 
 Hay un reto diario, el mismo para todo el mundo, que sirve para picarse con quien quieras. Y un modo libre para jugar sin límite, con una semilla que puedes pasarle a otra persona para que le toquen exactamente tus mismas rondas.
 

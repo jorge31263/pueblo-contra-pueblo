@@ -11,13 +11,16 @@ const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-polici
  */
 const TITULAR: string | undefined = "Jorge Landa Basterra";
 
-const ACTUALIZADO = "28 de noviembre de 2026";
+/** El dominio sale de `ENLACES.sitio`: una mudanza no puede dejar el aviso mintiendo. */
+const DOMINIO = new URL(ENLACES.sitio).hostname;
+
+const ACTUALIZADO = "3 de diciembre de 2026";
 
 export function AvisoLegal() {
   return (
     <Panel etiqueta="Aviso legal" titulo="Aviso legal">
       <p>
-        Pueblo contra pueblo es un juego gratuito que mantiene{" "}
+        Pueblo contra pueblo ({DOMINIO}) es un juego gratuito que mantiene{" "}
         {TITULAR ?? "una persona a título particular"} por gusto. No tiene publicidad, no vende
         nada, no pide dinero y no persigue ánimo de lucro. El código está{" "}
         <a href={ENLACES.repositorio} className="underline" target="_blank" rel="noopener noreferrer">
