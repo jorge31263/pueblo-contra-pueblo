@@ -147,6 +147,12 @@ texto, y aquí hace falta de verdad: a 16 px la silueta de la torre baja es lo
 —3,64:1 se queda lejos del 4,5:1 de siempre— y hay una prueba que recorre los
 componentes buscando `text-musgo`.
 
+Esa prueba busca una clase de Tailwind, y no todo el texto del proyecto es una
+clase: la imagen que los chats enseñan al compartir lleva el nombre del juego
+en curvas, dentro de un SVG. Durante un tiempo llevó también la frase del
+juego, pintada en `musgo`, y ninguna prueba lo veía. Ahora hay otra que mide el
+color de cada grupo de texto de ese SVG contra el mismo mínimo.
+
 Las combinaciones que el diseño usa de verdad están medidas una a una en
 `src/ui/paleta.test.ts`. El margen más corto es el tono `apagado` —la
 provincia, los metadatos y el pie— que sobre el fondo de la tarjeta ganadora

@@ -4,6 +4,7 @@ import { inflateSync } from "node:zlib";
 import { join } from "node:path";
 import { PALETA } from "./ui/paleta.js";
 import { DESCRIPCION } from "./enlaces.js";
+import { contraste, MINIMO_AA } from "./pruebas/contraste.js";
 
 /**
  * Las fuentes de la marca viven en `marca/`, pero esta prueba vive aquí: el
@@ -200,6 +201,24 @@ describe("la vista previa que ven los chats", () => {
   });
 
   /**
+   * La prueba que prohíbe `text-musgo` barre los componentes buscando una clase
+   * de Tailwind. Aquí el texto no es una clase: son curvas dentro de un
+   * `<g fill="...">`, y ninguna prueba las miraba. Es además el texto que más
+   * lejos llega, porque viaja en el chat de quien comparte el juego.
+   *
+   * Los grupos que llevan `fill` son los de texto. El de la marca no lo lleva:
+   * cada pieza del dibujo trae el suyo.
+   */
+  it("no escribe nada por debajo del mínimo de lectura", () => {
+    const svg = leer("marca/vistaprevia.svg");
+    const colores = [...svg.matchAll(/<g[^>]*\sfill="([^"]+)"/g)].map((c) => c[1]!);
+    expect(colores).not.toEqual([]);
+
+    const flojos = colores.filter((color) => contraste(color, PALETA.bosque) < MINIMO_AA);
+    expect(flojos).toEqual([]);
+  });
+
+  /**
    * `rsvg-convert` usa las fuentes instaladas en el sistema, y Fraunces no lo
    * está. Un `<text>` saldría pintado con otra letra sin que nadie se entere,
    * porque lo que se publica es el PNG y el PNG ya está hecho.
@@ -215,14 +234,17 @@ describe("la vista previa que ven los chats", () => {
   );
 
   /**
-   * El nombre y la frase van en curvas, que no se pueden leer. El texto en
-   * claro va en un comentario al lado: sin él nadie sabría qué dice el dibujo
-   * ni con qué volver a generarlo.
+   * El nombre va en curvas, que no se pueden leer. El texto en claro va en un
+   * comentario al lado: sin él nadie sabría qué dice el dibujo ni con qué
+   * volver a generarlo.
+   *
+   * La frase del juego ya no está dentro de la imagen, y la prueba lo
+   * comprueba: si volviera, volvería el texto a 3,64:1 que esto costó.
    */
-  it("dice el nombre y la frase del juego, aunque sea en un comentario", () => {
+  it("dice el nombre del juego, aunque sea en un comentario", () => {
     const svg = leer("marca/vistaprevia.svg");
     expect(svg).toContain("Pueblo contra pueblo");
-    expect(svg).toContain(DESCRIPCION);
+    expect(svg).not.toContain(DESCRIPCION);
   });
 });
 

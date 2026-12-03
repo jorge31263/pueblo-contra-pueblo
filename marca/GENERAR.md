@@ -51,9 +51,17 @@ sigue llamando igual, hay quien seguirá viendo la de antes. Un rediseño futuro
 va a `vistaprevia-2.png`, y hay que cambiar también la etiqueta `og:image` del
 `index.html`.
 
-El nombre y la frase van en curvas y no en `<text>` porque `rsvg-convert`
-pinta el texto con las fuentes instaladas en el sistema, y Fraunces no lo
-está en ninguno. En curvas, el SVG se basta a sí mismo.
+El nombre va en curvas y no en `<text>` porque `rsvg-convert` pinta el texto
+con las fuentes instaladas en el sistema, y Fraunces no lo está en ninguno. En
+curvas, el SVG se basta a sí mismo.
+
+**La imagen dice el nombre y nada más.** Llevó un tiempo también la frase del
+juego, en `musgo` y a 30 de cuerpo: en una burbuja de chat eso son ocho píxeles
+de alto a 3,64:1, por debajo del mínimo de lectura del proyecto, y además
+repetía palabra por palabra el texto que el propio chat pinta justo debajo
+leyendo `og:description`. Quitarla dejó sitio para que la marca y el nombre se
+lean de verdad. Si alguna vez vuelve a entrar texto aquí, va en `hueso`: hay
+una prueba que mide el color de cada grupo de texto del SVG.
 
 Después, `npm test`: hay pruebas que comprueban que el SVG servido es el mismo
 que este, que los PNG miden lo que dicen y que la máscara está pintada con el

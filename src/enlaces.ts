@@ -10,9 +10,9 @@ const REPOSITORIO = "https://github.com/jorge31263/pueblo-contra-pueblo";
  * una racha por un chat y no sabe de qué le hablan, así que promete una
  * partida y no una lista de datos.
  *
- * Está escrita en cuatro sitios que no pueden importar nada de aquí —el SVG de
- * la vista previa, el `index.html`, el manifiesto y el `package.json`—, así
- * que lo que los mantiene juntos son las pruebas, no el compilador.
+ * Está escrita en cuatro sitios que no pueden importar nada de aquí —dos
+ * etiquetas del `index.html`, el manifiesto y el `package.json`—, así que lo
+ * que los mantiene juntos son las pruebas, no el compilador.
  *
  * El quinto es la pantalla de inicio, de donde salió la redacción. Esa sí
  * importa esta constante, que es la única manera de que no se separe sola.

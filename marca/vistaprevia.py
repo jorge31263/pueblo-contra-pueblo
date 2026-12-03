@@ -2,9 +2,9 @@
 el enlace del juego.
 
 Se genera con un script en vez de escribirse a mano por una razón práctica: el
-nombre y la frase van en curvas, y eso son setenta mil caracteres de datos de
-trazo que nadie puede revisar ni centrar a ojo. El script los pide a
-`trazos.py`, mide lo que ocupan y los centra solo.
+nombre va en curvas, y eso son miles de caracteres de datos de trazo que nadie
+puede revisar ni centrar a ojo. El script los pide a `trazos.py`, mide lo que
+ocupan y los centra solo.
 
 El resultado sí se compromete en el repositorio: el SVG y el PNG que sale de
 él son los artefactos, y este fichero es la receta.
@@ -23,16 +23,22 @@ ANCHO, ALTO = 1200, 630
 
 # Los mismos de src/ui/paleta.ts. Hay una prueba que compara el fondo del PNG
 # generado con el de la paleta, así que separarse de ella se nota.
-BOSQUE, HUESO, MUSGO = "#1f4d3f", "#f2f4f6", "#7fa89a"
+#
+# `musgo` no está: es color de marca y no llega a 4,5:1 sobre `bosque`, así que
+# aquí no se escribe con él. Esta imagen llevó un tiempo la frase del juego en
+# ese verde, a 3,64:1 y a ocho píxeles de alto en una burbuja de chat. La frase
+# ya viaja como texto de verdad en `og:description`, que es lo que el chat pinta
+# debajo y lo que de hecho se lee; dentro de la imagen solo estorbaba. Hay una
+# prueba que mide el color de cada grupo de texto de lo que sale de aquí.
+BOSQUE, HUESO = "#1f4d3f", "#f2f4f6"
 
 NOMBRE = "Pueblo contra pueblo"
-# La frase entera está en src/enlaces.ts y una prueba comprueba que coinciden.
-FRASE = "Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas."
-# Partida donde la dividiría quien la lee en voz alta, no donde cabe.
-LINEAS = [
-    "Dos pueblos, una pregunta.",
-    "Acierta cuál gana y encadena la racha más larga que puedas.",
-]
+
+# La marca y el nombre, y nada más. Las medidas están puestas para que el
+# bloque quede ópticamente centrado: el aire de abajo cuenta desde la base del
+# nombre, no desde la cola de la «p».
+MARCA, MARCA_Y = 360, 48
+NOMBRE_TAMANO, NOMBRE_BASE = 100, 485
 
 AQUI = Path(__file__).parent
 
@@ -57,9 +63,9 @@ def centrado(texto: str, tamano: float, y: float, color: str) -> str:
 
 
 def componer() -> str:
-    # El icono mide 512; aquí se pinta a 240 y centrado.
-    escala = 240 / 512
-    marca = f'  <g transform="translate({(ANCHO - 240) / 2:.1f} 76) scale({escala:.5f})">\n    {campanarios()}\n  </g>'
+    # El icono mide 512; aquí se pinta más grande y centrado.
+    escala = MARCA / 512
+    marca = f'  <g transform="translate({(ANCHO - MARCA) / 2:.1f} {MARCA_Y}) scale({escala:.5f})">\n    {campanarios()}\n  </g>'
     return "\n".join(
         [
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {ANCHO} {ALTO}" width="{ANCHO}" height="{ALTO}">',
@@ -67,18 +73,16 @@ def componer() -> str:
             "    La imagen que los chats enseñan al pegar el enlace. NO SE EDITA A MANO:",
             "    la escribe marca/vistaprevia.py. Ver marca/GENERAR.md.",
             "",
-            f"    Dice: «{NOMBRE}»",
-            f"    y «{FRASE}»",
+            f"    Dice: «{NOMBRE}», y nada más. La frase del juego va en og:description,",
+            "    que el chat pinta como texto debajo de esta imagen.",
             "",
-            "    El nombre y la frase van en curvas y no en <text> porque rsvg-convert",
-            "    pinta el texto con las fuentes del sistema, y Fraunces no está instalada",
-            "    en ninguno. En curvas, el fichero se basta a sí mismo.",
+            "    El nombre va en curvas y no en <text> porque rsvg-convert pinta el texto",
+            "    con las fuentes del sistema, y Fraunces no está instalada en ninguno.",
+            "    En curvas, el fichero se basta a sí mismo.",
             "  -->",
             f'  <rect width="{ANCHO}" height="{ALTO}" fill="{BOSQUE}"/>',
             marca,
-            centrado(NOMBRE, 84, 396, HUESO),
-            centrado(LINEAS[0], 30, 472, MUSGO),
-            centrado(LINEAS[1], 30, 518, MUSGO),
+            centrado(NOMBRE, NOMBRE_TAMANO, NOMBRE_BASE, HUESO),
             "</svg>",
             "",
         ]
