@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import { join } from "node:path";
 import { PALETA } from "./ui/paleta.js";
+import { DESCRIPCION } from "./enlaces.js";
 
 /**
  * Las fuentes de la marca viven en `marca/`, pero esta prueba vive aquí: el
@@ -116,5 +117,41 @@ describe("los iconos que se publican", () => {
    */
   it("la máscara está pintada con el fondo de la marca, no con el de antes", () => {
     expect(esquinaPng("public/iconos/mascara-512.png")).toBe(PALETA.bosque);
+  });
+});
+
+describe("la vista previa que ven los chats", () => {
+  it("mide lo que esperan los chats", () => {
+    expect(tamanoPng("public/vistaprevia-1.png")).toEqual({ ancho: 1200, alto: 630 });
+  });
+
+  it("está pintada con el fondo de la marca", () => {
+    expect(esquinaPng("public/vistaprevia-1.png")).toBe(PALETA.bosque);
+  });
+
+  /**
+   * `rsvg-convert` usa las fuentes instaladas en el sistema, y Fraunces no lo
+   * está. Un `<text>` saldría pintado con otra letra sin que nadie se entere,
+   * porque lo que se publica es el PNG y el PNG ya está hecho.
+   */
+  it.each(["icono", "mascara", "vistaprevia"])(
+    "%s.svg no depende de ninguna fuente instalada",
+    (nombre) => {
+      // Sin los comentarios: uno de ellos explica justamente por qué no hay
+      // ningún <text>, y nombrarlo no es usarlo.
+      const svg = leer(`marca/${nombre}.svg`).replace(/<!--[\s\S]*?-->/g, "");
+      expect(svg).not.toMatch(/<text[\s>]/);
+    },
+  );
+
+  /**
+   * El nombre y la frase van en curvas, que no se pueden leer. El texto en
+   * claro va en un comentario al lado: sin él nadie sabría qué dice el dibujo
+   * ni con qué volver a generarlo.
+   */
+  it("dice el nombre y la frase del juego, aunque sea en un comentario", () => {
+    const svg = leer("marca/vistaprevia.svg");
+    expect(svg).toContain("Pueblo contra pueblo");
+    expect(svg).toContain(DESCRIPCION);
   });
 });

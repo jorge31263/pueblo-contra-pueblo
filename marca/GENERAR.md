@@ -15,10 +15,20 @@ hicieron así.
 |---|---|
 | `icono.svg` | La marca. De aquí salen el favicon y los iconos de instalar. |
 | `mascara.svg` | La versión para Android, que recorta el icono con la forma que quiera. Fondo hasta el borde y dibujo encogido al 80 % central. |
+| `vistaprevia.py` | La receta de la imagen que los chats enseñan al pegar el enlace. |
+| `vistaprevia.svg` | Lo que escribe esa receta. **No se edita a mano.** |
+| `trazos.py` | Pasa un texto de Fraunces a curvas. Lo usa `vistaprevia.py`. |
 
 ## Lo que hace falta
 
 - `rsvg-convert`, de librsvg. En macOS: `brew install librsvg`.
+- Para la vista previa, `fontTools` en un entorno desechable. **Nunca en
+  `package.json`**: esto se ejecuta a mano y cada dependencia del proyecto se
+  paga en cada `npm ci`.
+
+  ```bash
+  python3 -m venv /tmp/fuentes && /tmp/fuentes/bin/pip install fonttools brotli
+  ```
 
 ## Los comandos
 
@@ -27,6 +37,23 @@ cp marca/icono.svg public/iconos/icono.svg
 for lado in 180 192 512; do rsvg-convert -w $lado -h $lado marca/icono.svg -o public/iconos/icono-$lado.png; done
 rsvg-convert -w 512 -h 512 marca/mascara.svg -o public/iconos/mascara-512.png
 ```
+
+### La vista previa
+
+```bash
+PYTHONPATH=marca /tmp/fuentes/bin/python marca/vistaprevia.py
+rsvg-convert -w 1200 -h 630 marca/vistaprevia.svg -o public/vistaprevia-1.png
+```
+
+**El `-1` del nombre no es un descuido.** Los chats guardan la imagen por su
+dirección y no la vuelven a pedir: si algún día se rediseña y el fichero se
+sigue llamando igual, hay quien seguirá viendo la de antes. Un rediseño futuro
+va a `vistaprevia-2.png`, y hay que cambiar también la etiqueta `og:image` del
+`index.html`.
+
+El nombre y la frase van en curvas y no en `<text>` porque `rsvg-convert`
+pinta el texto con las fuentes instaladas en el sistema, y Fraunces no lo
+está en ninguno. En curvas, el SVG se basta a sí mismo.
 
 Después, `npm test`: hay pruebas que comprueban que el SVG servido es el mismo
 que este, que los PNG miden lo que dicen y que la máscara está pintada con el
