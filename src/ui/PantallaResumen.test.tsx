@@ -5,7 +5,22 @@ import type { Ronda, Pueblo } from "../dominio/tipos.js";
 import { PantallaResumen } from "./PantallaResumen.js";
 import { informeDeContraste, MINIMO_AA } from "../pruebas/contraste.js";
 
-afterEach(cleanup);
+/**
+ * El canvas no existe en las pruebas, así que el botón de la imagen no se
+ * pinta solo. Se finge aquí, y apagado por defecto: el resto de las pruebas
+ * de esta pantalla miden lo que ve quien no tiene canvas, y no deben cambiar
+ * de significado porque haya llegado un botón nuevo.
+ */
+let conCanvas = false;
+vi.mock("./pintarTarjeta.js", () => ({
+  hayCanvas: () => conCanvas,
+  tarjetaPng: () => new Promise<Blob>(() => {}),
+}));
+
+afterEach(() => {
+  cleanup();
+  conCanvas = false;
+});
 
 const tabuenca: Pueblo = { id: "50249", nombre: "Tabuenca", provincia: "Zaragoza", habitantes: 305, altitud: 770, extension: 85.72 };
 const pedraza: Pueblo = { id: "40156", nombre: "Pedraza", provincia: "Segovia", habitantes: 335, altitud: 1066, extension: 31.58 };
@@ -123,5 +138,32 @@ describe("PantallaResumen: el aire", () => {
     expect(aviso).not.toBeNull();
     expect(aviso?.textContent).toBe("");
     expect(aviso?.className).toMatch(/\bmin-h-5\b/);
+  });
+});
+
+/**
+ * Pegar en un chat y publicar en un perfil son dos intenciones distintas, y
+ * la segunda necesita una imagen. Las dos van en el mismo grupo: las dos son
+ * "qué puedo hacer ahora con esta racha".
+ */
+describe("PantallaResumen: compartir como imagen", () => {
+  it("el botón de la imagen va en el grupo de acciones, debajo del de texto", () => {
+    conCanvas = true;
+    pintar();
+
+    const texto = screen.getByRole("button", { name: "Compartir la racha" });
+    const imagen = screen.getByRole("button", { name: /imagen/i });
+    const grupo = texto.closest("div")?.parentElement;
+
+    expect(grupo?.className).toMatch(/\bgap-3\b/);
+    expect(grupo).toContainElement(imagen);
+    // El de texto sigue siendo el primero: es el que usa casi todo el mundo.
+    expect(texto.closest("div")?.nextElementSibling).toContainElement(imagen);
+  });
+
+  it("sin canvas no aparece, y el botón de texto sigue intacto", () => {
+    pintar();
+    expect(screen.getByRole("button", { name: "Compartir la racha" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /imagen/i })).toBeNull();
   });
 });

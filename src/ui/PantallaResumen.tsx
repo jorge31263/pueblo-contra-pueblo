@@ -2,6 +2,7 @@ import type { Ronda } from "../dominio/tipos.js";
 import type { Modo } from "../almacenamiento.js";
 import { formatearValor } from "./etiquetas.js";
 import { BotonCompartir } from "./BotonCompartir.js";
+import { BotonImagen } from "./BotonImagen.js";
 import { ComoSeJuega } from "./ComoSeJuega.js";
 import { DeDondeSalenLosDatos } from "./DeDondeSalenLosDatos.js";
 import { AvisoLegal } from "./AvisoLegal.js";
@@ -65,12 +66,18 @@ export function PantallaResumen({
       </div>
 
       {/*
-        Los tres botones son una sola cosa —lo que puedes hacer ahora— y van
+        Los botones son una sola cosa —lo que puedes hacer ahora— y van
         más apretados entre sí que con lo que tienen encima y debajo. Así el
         aire separa los grupos en vez de repartirse por igual.
       */}
       <div className="flex w-full flex-col items-center gap-3">
         <BotonCompartir resultado={{ racha, semilla, modo, url }} />
+        {/*
+          El de texto va primero porque es el que usa casi todo el mundo: se
+          pega en un chat. El de la imagen es para las redes donde un enlace
+          no se puede pulsar, y donde lo único que se publica son fotos.
+        */}
+        <BotonImagen resultado={{ racha, semilla, modo, url }} />
 
         {modo === "libre" && (
           <button

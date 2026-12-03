@@ -105,7 +105,7 @@ describe("BotonImagen", () => {
   });
 
   it("comparte solo el fichero, sin texto que algunos destinos se comen", async () => {
-    const compartir = vi.fn(() => Promise.resolve());
+    const compartir = vi.fn((_datos: ShareData) => Promise.resolve());
     Object.assign(navigator, { share: compartir, canShare: () => true });
     const terminar = imagenPendiente();
     render(<BotonImagen resultado={diario} />);
@@ -114,7 +114,7 @@ describe("BotonImagen", () => {
 
     await userEvent.click(boton());
 
-    const enviado = compartir.mock.calls[0]![0] as ShareData;
+    const enviado = compartir.mock.calls[0]![0];
     expect(Object.keys(enviado)).toEqual(["files"]);
     expect(enviado.files![0]!.name).toBe("pueblo-contra-pueblo.png");
   });
