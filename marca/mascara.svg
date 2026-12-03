@@ -9,7 +9,7 @@
     a propósito: así la prueba que comprueba la zona segura mide lo que hay de
     verdad y no unos números que luego otra cosa mueve.
 
-    Todo el dibujo cabe en un círculo de radio 205 centrado en 256, que es el
+    Todo el dibujo cabe en un círculo de radio 204,8 centrado en 256, que es el
     recorte más agresivo que Android aplica.
   -->
   <rect width="512" height="512" fill="#1f4d3f"/>

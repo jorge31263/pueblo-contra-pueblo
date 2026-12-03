@@ -2,6 +2,7 @@ import { Marca } from "./Marca.js";
 import { ComoSeJuega } from "./ComoSeJuega.js";
 import { DeDondeSalenLosDatos } from "./DeDondeSalenLosDatos.js";
 import { AvisoLegal } from "./AvisoLegal.js";
+import { DESCRIPCION } from "../enlaces.js";
 import type { Fuentes } from "../catalogo.js";
 
 type Props = {
@@ -27,9 +28,8 @@ export function PantallaInicio({
       <h1 className="font-titular text-4xl font-semibold text-tinta sm:text-5xl">
         Pueblo contra pueblo
       </h1>
-      <p className="text-lg text-suave">
-        Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas.
-      </p>
+      {/* De aquí salió DESCRIPCION; se lee de allí para que las cinco copias no se separen. */}
+      <p className="text-lg text-suave">{DESCRIPCION}</p>
 
       {diarioJugado ? (
         <p className="rounded-xl bg-aviso px-4 py-3 text-tinta">

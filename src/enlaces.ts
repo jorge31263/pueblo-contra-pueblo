@@ -13,6 +13,9 @@ const REPOSITORIO = "https://github.com/jorge31263/pueblo-contra-pueblo";
  * Está escrita en cuatro sitios que no pueden importar nada de aquí —el SVG de
  * la vista previa, el `index.html`, el manifiesto y el `package.json`—, así
  * que lo que los mantiene juntos son las pruebas, no el compilador.
+ *
+ * El quinto es la pantalla de inicio, de donde salió la redacción. Esa sí
+ * importa esta constante, que es la única manera de que no se separe sola.
  */
 export const DESCRIPCION =
   "Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas.";

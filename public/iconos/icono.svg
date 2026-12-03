@@ -22,6 +22,11 @@
   <rect x="280" y="212" width="96" height="194" fill="#f2f4f6"/>
   <rect x="312" y="248" width="32" height="46" rx="16" fill="#1f4d3f"/>
 
-  <!-- El suelo: sin él las dos torres flotan y no se leen como un paisaje. -->
-  <rect x="96" y="398" width="320" height="18" rx="9" fill="#7fa89a"/>
+  <!--
+    El suelo: sin él las dos torres flotan y no se leen como un paisaje. Es la
+    única pieza fina a propósito: a 16 px sus 18 unidades son medio píxel y se
+    desvanece, y el dibujo aguanta igual. Por eso va marcada, y la prueba de
+    las 16 px exime solo a lo que lleva esta marca.
+  -->
+  <rect x="96" y="398" width="320" height="18" rx="9" fill="#7fa89a" data-puede-desaparecer="si"/>
 </svg>

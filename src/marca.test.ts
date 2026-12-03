@@ -42,6 +42,64 @@ function esquinaPng(ruta: string): string {
   return `#${hex(1)}${hex(2)}${hex(3)}`;
 }
 
+/**
+ * Cada forma del dibujo con lo que ocupa. Un `<rect>` lleva sus medidas puestas;
+ * de un `<polygon>` se saca la caja que lo encierra, que es lo que de verdad se
+ * ve cuando el icono encoge.
+ */
+function piezas(svg: string) {
+  return [...svg.matchAll(/<(rect|polygon)\b([^>]*)\/>/g)].map(([, etiqueta, atributos]) => {
+    const atributo = (nombre: string) =>
+      atributos!.match(new RegExp(`\\s${nombre}="([^"]+)"`))?.[1];
+    const puedeDesaparecer = atributos!.includes("data-puede-desaparecer");
+
+    if (etiqueta === "rect") {
+      return { ancho: Number(atributo("width")), alto: Number(atributo("height")), puedeDesaparecer };
+    }
+    const { x, y } = vertices(atributo("points")!);
+    return {
+      ancho: Math.max(...x) - Math.min(...x),
+      alto: Math.max(...y) - Math.min(...y),
+      puedeDesaparecer,
+    };
+  });
+}
+
+/**
+ * Cada punto del borde del dibujo: las cuatro esquinas de un `<rect>` y los
+ * vértices de un `<polygon>`. El fondo se queda fuera, porque llena el cuadro
+ * a propósito y las esquinas de un cuadrado nunca caben en su círculo.
+ */
+function contorno(svg: string): [number, number][] {
+  const puntos: [number, number][] = [];
+  for (const [, etiqueta, atributos] of svg.matchAll(/<(rect|polygon)\b([^>]*)\/>/g)) {
+    const atributo = (nombre: string) =>
+      atributos!.match(new RegExp(`\\s${nombre}="([^"]+)"`))?.[1];
+
+    if (etiqueta === "rect") {
+      const ancho = Number(atributo("width"));
+      const alto = Number(atributo("height"));
+      if (ancho === 512 && alto === 512) continue;
+      const x = Number(atributo("x"));
+      const y = Number(atributo("y"));
+      puntos.push([x, y], [x + ancho, y], [x, y + alto], [x + ancho, y + alto]);
+    } else {
+      const { x, y } = vertices(atributo("points")!);
+      x.forEach((valor, indice) => puntos.push([valor, y[indice]!]));
+    }
+  }
+  return puntos;
+}
+
+/** Los `points` de un `<polygon>`, separados en las dos coordenadas. */
+function vertices(points: string) {
+  const numeros = points.split(/[\s,]+/).map(Number);
+  return {
+    x: numeros.filter((_, indice) => indice % 2 === 0),
+    y: numeros.filter((_, indice) => indice % 2 === 1),
+  };
+}
+
 describe("el dibujo de la marca", () => {
   const icono = leer("marca/icono.svg");
 
@@ -56,12 +114,24 @@ describe("el dibujo de la marca", () => {
    * A 16 px cada píxel son 32 unidades del viewBox. Lo que mida menos de eso
    * desaparece, y si lo que desaparece es una torre el icono se queda en un
    * cuadrado verde que no dice nada.
+   *
+   * Se miden las dos direcciones, y los tejados además de los cuerpos: el modo
+   * de fallo es una torre que se queda corta, y una torre se queda corta de
+   * alto. Mirar solo el ancho dejaba pasar `height="20"` sin pestañear.
+   *
+   * La única pieza a la que se le permite desvanecerse es la que lo dice de sí
+   * misma en el SVG. Se cuenta cuántas lo dicen: si mañana alguien marca una
+   * torre, la guarda no se vacía en silencio.
    */
   it("no tiene ninguna pieza que se pierda a 16 px", () => {
-    const anchos = [...icono.matchAll(/<rect[^>]*\swidth="(\d+)"/g)].map((c) => Number(c[1]));
-    const dibujo = anchos.filter((ancho) => ancho < 512);
+    const dibujo = piezas(icono).filter((pieza) => pieza.ancho < 512);
     expect(dibujo).not.toEqual([]);
-    for (const ancho of dibujo) expect(ancho).toBeGreaterThanOrEqual(32);
+    expect(dibujo.filter((pieza) => pieza.puedeDesaparecer)).toHaveLength(1);
+
+    const finas = dibujo.filter(
+      (pieza) => !pieza.puedeDesaparecer && (pieza.ancho < 32 || pieza.alto < 32),
+    );
+    expect(finas).toEqual([]);
   });
 });
 
@@ -79,22 +149,22 @@ describe("los iconos que se publican", () => {
    * círculo, un cuadrado redondeado, una gota. Solo el 80 % central está a
    * salvo, y aquí lo que puede quedarse fuera es una torre entera.
    *
-   * Se miran también los `points` de los tejados y no solo las `x` y las `y`
-   * de los rectángulos: el punto más alto de cada torre es el vértice del
-   * tejado, que es justo lo primero que un recorte se lleva.
+   * Se mide contra el círculo y no contra un cuadrado, porque el círculo es el
+   * recorte más agresivo y es la invariante que `mascara.svg` declara de sí
+   * misma. La esquina de un cuadrado de lado 409,6 está a 290 del centro: muy
+   * fuera de la zona a salvo, y una prueba que la diera por buena mentiría.
+   *
+   * Y se miden las cuatro esquinas de cada rectángulo, no su origen: un
+   * `<rect x="144" width="400">` empieza dentro y acaba fuera del lienzo.
    */
   it("la máscara deja el dibujo dentro de la zona segura", () => {
-    const mascara = leer("marca/mascara.svg");
-    const rectangulos = [...mascara.matchAll(/\s(?:x|y)="(\d+)"/g)].map((c) => Number(c[1]));
-    const tejados = [...mascara.matchAll(/\spoints="([^"]+)"/g)].flatMap((c) =>
-      c[1]!.split(/[\s,]+/).map(Number),
-    );
-    const coordenadas = [...rectangulos, ...tejados];
-    expect(coordenadas).not.toEqual([]);
-    for (const valor of coordenadas) {
-      expect(valor).toBeGreaterThanOrEqual(52);
-      expect(valor).toBeLessThanOrEqual(460);
-    }
+    /** El 80 % central de 512: un círculo de diámetro 409,6. */
+    const RADIO = 204.8;
+    const puntos = contorno(leer("marca/mascara.svg"));
+    expect(puntos).not.toEqual([]);
+
+    const fuera = puntos.filter(([x, y]) => Math.hypot(x - 256, y - 256) > RADIO);
+    expect(fuera).toEqual([]);
   });
 
   /** Redondearle las esquinas sería redondear dos veces: el icono se vería con el borde comido. */

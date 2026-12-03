@@ -10,6 +10,7 @@ import {
   MINIMO_NO_TEXTO,
 } from "../pruebas/contraste.js";
 import { PALETA } from "./paleta.js";
+import { DESCRIPCION } from "../enlaces.js";
 
 afterEach(cleanup);
 
@@ -106,5 +107,19 @@ describe("PantallaInicio: la marca", () => {
     pintar();
     const fondos = [...document.querySelectorAll("svg rect")].map((r) => r.getAttribute("fill"));
     expect(fondos[0]).toBe(PALETA.bosque);
+  });
+});
+
+/**
+ * De esta pantalla salió `DESCRIPCION`: la spec eligió su redacción como la
+ * buena. `instalable.test.ts` ata los sitios que no pueden importarla —el
+ * `index.html`, el manifiesto, el `package.json` y el SVG de la vista previa—,
+ * pero esta sí puede, y mientras la frase estuvo copiada a mano era el único
+ * de los cinco que podía quedarse atrás sin que nadie lo viera.
+ */
+describe("PantallaInicio: la frase del juego", () => {
+  it("es la misma que se comparte", () => {
+    pintar();
+    expect(screen.getByText(DESCRIPCION)).toBeTruthy();
   });
 });
