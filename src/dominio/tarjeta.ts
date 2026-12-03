@@ -82,6 +82,13 @@ function rejilla(racha: number): Orden[] {
   const lado = CUADRO.lado * escala;
   const hueco = CUADRO.hueco * escala;
 
+  /*
+   * El hueco es fijo para que la tarjeta no baile con la racha, pero la
+   * cuadrícula se centra dentro de él: colgada de arriba dejaba 230 px de
+   * nada debajo en la racha corta, que es la normal.
+   */
+  const arriba = REJILLA.y + (REJILLA.alto - (filas * lado + (filas - 1) * hueco)) / 2;
+
   return Array.from({ length: total }, (_, indice) => {
     const fila = Math.floor(indice / COLUMNAS);
     const columna = indice % COLUMNAS;
@@ -91,7 +98,7 @@ function rejilla(racha: number): Orden[] {
     return {
       tipo: "cuadro",
       x: CENTRO - anchoFila / 2 + columna * (lado + hueco),
-      y: REJILLA.y + fila * (lado + hueco),
+      y: arriba + fila * (lado + hueco),
       lado,
       radio: lado * 0.24,
       color: indice === total - 1 ? "teja" : "bosque",
@@ -113,13 +120,13 @@ export function maquetaTarjeta({ racha, semilla, modo }: Resultado): Orden[] {
       tipo: "texto",
       texto: modo === "diario" ? fechaLarga(semilla) : "Modo libre",
       centroX: CENTRO,
-      yBase: 363,
-      tamano: 30,
+      yBase: 378,
+      tamano: 34,
       color: "apagado",
     },
     { tipo: "texto", texto: String(racha), centroX: CENTRO, yBase: 619, tamano: 300, color: "bosque" },
-    { tipo: "texto", texto: "de racha", centroX: CENTRO, yBase: 651, tamano: 40, color: "suave" },
+    { tipo: "texto", texto: "de racha", centroX: CENTRO, yBase: 668, tamano: 44, color: "suave" },
     ...rejilla(racha),
-    { tipo: "texto", texto: DIRECCION, centroX: CENTRO, yBase: 1014, tamano: 30, color: "apagado" },
+    { tipo: "texto", texto: DIRECCION, centroX: CENTRO, yBase: 1014, tamano: 34, color: "apagado" },
   ];
 }

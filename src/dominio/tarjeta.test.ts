@@ -24,6 +24,10 @@ const cuadros = (ordenes: Orden[]): Cuadro[] =>
 const textos = (ordenes: Orden[]): string[] =>
   ordenes.flatMap((o) => (o.tipo === "texto" ? [o.texto] : []));
 
+type Texto = Extract<Orden, { tipo: "texto" }>;
+const lineas = (ordenes: Orden[]): Texto[] =>
+  ordenes.filter((o): o is Texto => o.tipo === "texto");
+
 describe("la maqueta de la tarjeta", () => {
   it("pone un cuadrado por acierto y uno de fallo al final", () => {
     const dibujados = cuadros(maquetaTarjeta(diario));
@@ -106,6 +110,46 @@ describe("la maqueta de la tarjeta", () => {
     for (const orden of medibles) {
       const minimo = orden.tipo === "texto" ? MINIMO_AA : MINIMO_NO_TEXTO;
       expect(contraste(PALETA[orden.color], PALETA.hueso)).toBeGreaterThanOrEqual(minimo);
+    }
+  });
+
+  /**
+   * Medir el PNG enseñó lo que la maqueta sola no dice: el título y la fecha
+   * salían pegados, y la cifra y su pie también, porque dos líneas de base
+   * separadas por menos de lo que mide la letra de abajo se tocan —los trazos
+   * altos de una llegan a la base de la otra—.
+   *
+   * No hace falta el canvas para vigilarlo. El trazo alto de una letra sube
+   * unas tres cuartas partes de su cuerpo sobre la base —medido en el PNG:
+   * una cifra de 300 ocupa 210 de alto—, así que una línea de base nunca
+   * puede estar a menos de eso de la anterior.
+   */
+  it("ninguna línea de texto se mete en la de arriba", () => {
+    const todas = lineas(maquetaTarjeta(diario));
+    for (let i = 1; i < todas.length; i++) {
+      const anterior = todas[i - 1]!;
+      const actual = todas[i]!;
+      expect(actual.yBase - anterior.yBase).toBeGreaterThanOrEqual(actual.tamano * 0.75);
+    }
+  });
+
+  /**
+   * El hueco de la cuadrícula es fijo para que la tarjeta no baile con la
+   * racha, pero top-aligned dejaba 230 px de nada debajo en la racha corta,
+   * que es la normal. Centrada, el aire se reparte.
+   */
+  it("la cuadrícula se centra en su hueco, no se cuelga de arriba", () => {
+    const corta = cuadros(maquetaTarjeta({ ...diario, racha: 7 }));
+    const larga = cuadros(maquetaTarjeta({ ...diario, racha: 99 }));
+    const centro = (cs: typeof corta) =>
+      (Math.min(...cs.map((c) => c.y)) + Math.max(...cs.map((c) => c.y + c.lado))) / 2;
+    expect(centro(corta)).toBeCloseTo(centro(larga), 0);
+  });
+
+  /** Los cuerpos pequeños se eligieron con una sans; en Fraunces se leen peor. */
+  it("ningún cuerpo pequeño baja de 34", () => {
+    for (const linea of lineas(maquetaTarjeta(diario))) {
+      expect(linea.tamano).toBeGreaterThanOrEqual(34);
     }
   });
 });
