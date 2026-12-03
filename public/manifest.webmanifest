@@ -1,7 +1,7 @@
 {
   "name": "Pueblo contra pueblo",
   "short_name": "Pueblos",
-  "description": "Dos pueblos, una pregunta: ¿cuál tiene más habitantes, más altitud o más extensión?",
+  "description": "Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas.",
   "lang": "es-ES",
   "dir": "ltr",
   "start_url": "./",

@@ -33,5 +33,5 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
-  "description": "Dos pueblos, una pregunta: ¿cuál tiene más habitantes, más altitud o más extensión?"
+  "description": "Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas."
 }

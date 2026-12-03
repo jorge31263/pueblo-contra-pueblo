@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { AvisoLegal } from "./AvisoLegal.js";
+import { ENLACES } from "../enlaces.js";
 
 afterEach(cleanup);
 
@@ -103,7 +104,10 @@ describe("AvisoLegal", () => {
 describe("la promesa de no llamar a terceros", () => {
   it("ni el HTML ni los estilos cargan nada de fuera", () => {
     const leer = (ruta: string) => readFileSync(resolve(process.cwd(), ruta), "utf8");
-    const html = leer("index.html");
+    // La dirección del propio sitio no es un tercero, y además la canónica no
+    // carga nada: solo dice dónde vive esta página. Se quita antes de mirar
+    // para que el resto de la comprobación siga siendo igual de estricta.
+    const html = leer("index.html").replaceAll(ENLACES.sitio, "");
     const css = leer("src/estilos.css");
     const externos = /(?:src|href)\s*=\s*["']https?:\/\/|@import\s+(?:url\()?["']?https?:\/\//gi;
     expect(html.match(externos)).toBeNull();
