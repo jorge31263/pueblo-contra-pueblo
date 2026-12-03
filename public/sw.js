@@ -3,7 +3,7 @@
  * Sube VERSION a mano cuando cambie el snapshot o quieras invalidar todo: al
  * activarse, el service worker borra cualquier caché que no sea la suya.
  */
-const VERSION = "pcp-v4";
+const VERSION = "pcp-v5";
 const BASICOS = [
   "./",
   "./index.html",
