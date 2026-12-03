@@ -32,4 +32,18 @@ export const PALETA = {
   aviso: "#e7eef6",
   /** Bordes y separadores. No es color de texto: no se mide. */
   linea: "#d9dee4",
+  /**
+   * El verde medio de la marca: la torre baja del icono y el suelo que une las
+   * dos. Es color de marca, no de interfaz.
+   *
+   * Se mide contra `bosque`, que es el fondo del icono, y da 3,64:1. Ese es el
+   * mínimo que la WCAG 2.1 (1.4.11) pide para una forma, y aquí hace falta de
+   * verdad: a 16 px la silueta de la torre es lo único que distingue el icono
+   * de un cuadrado verde.
+   *
+   * **No vale como color de letra.** 3,64:1 se queda lejos del 4,5:1 que este
+   * proyecto exige a todo texto (ADR 0012), así que `text-musgo` está
+   * prohibido y hay una prueba que lo comprueba.
+   */
+  musgo: "#7fa89a",
 } as const;

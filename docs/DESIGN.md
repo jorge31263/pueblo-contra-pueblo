@@ -139,6 +139,20 @@ cosa. Un color escrito suelto en un componente no pasaría por esa prueba: se
 daría por bueno sin medirse. Por eso `colorDeClase` devuelve `null` ante un
 nombre que no esté en la paleta, y hay una prueba que lo comprueba.
 
+La paleta tiene un color que no es de interfaz: **`musgo`**, el verde medio de
+la marca. Se mide contra `bosque`, que es el fondo del icono, y da 3,64:1. Ese
+es el mínimo que la WCAG 2.1 pide para una **forma** (1.4.11), no para un
+texto, y aquí hace falta de verdad: a 16 px la silueta de la torre baja es lo
+único que distingue el icono de un cuadrado verde. Como letra está prohibido
+—3,64:1 se queda lejos del 4,5:1 de siempre— y hay una prueba que recorre los
+componentes buscando `text-musgo`.
+
+Esa prueba busca una clase de Tailwind, y no todo el texto del proyecto es una
+clase: la imagen que los chats enseñan al compartir lleva el nombre del juego
+en curvas, dentro de un SVG. Durante un tiempo llevó también la frase del
+juego, pintada en `musgo`, y ninguna prueba lo veía. Ahora hay otra que mide el
+color de cada grupo de texto de ese SVG contra el mismo mínimo.
+
 Las combinaciones que el diseño usa de verdad están medidas una a una en
 `src/ui/paleta.test.ts`. El margen más corto es el tono `apagado` —la
 provincia, los metadatos y el pie— que sobre el fondo de la tarjeta ganadora
@@ -235,6 +249,7 @@ están todos.
 | [0010](./adr/0010-las-reglas-se-abren-encima-del-juego.md) | Las reglas se abren encima del juego, no en una página aparte |
 | [0011](./adr/0011-los-errores-de-datos-se-avisan-por-los-issues.md) | Los errores en los datos se avisan por los issues de GitHub |
 | [0012](./adr/0012-contraste-minimo-de-45-tambien-en-el-texto-grande.md) | El contraste mínimo es 4,5:1, también en el texto grande |
+| [0013](./adr/0013-una-sola-vista-previa-al-compartir.md) | Una sola vista previa al compartir, no una por racha |
 
 La 0008 desmiente a la 0005: la premisa de la quinta era falsa y se dejó en pie
 para que se vea el error, no para seguirla.

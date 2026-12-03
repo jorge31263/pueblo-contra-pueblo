@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!--
+    La versión enmascarable para Android, que recorta el icono con la forma
+    que quiera: un círculo, un cuadrado redondeado, una gota. Por eso aquí el
+    fondo llena los 512 sin esquinas redondeadas —redondearlas sería hacerlo
+    dos veces, y el borde se vería comido— y el dibujo va encogido al centro.
+
+    Las coordenadas están escritas ya encogidas en vez de meter un `transform`
+    a propósito: así la prueba que comprueba la zona segura mide lo que hay de
+    verdad y no unos números que luego otra cosa mueve.
+
+    Todo el dibujo cabe en un círculo de radio 204,8 centrado en 256, que es el
+    recorte más agresivo que Android aplica.
+  -->
+  <rect width="512" height="512" fill="#1f4d3f"/>
+
+  <!-- El pueblo que pierde. -->
+  <polygon points="158,260 206,215 253,260" fill="#7fa89a"/>
+  <rect x="172" y="260" width="67" height="85" fill="#7fa89a"/>
+  <rect x="194" y="284" width="22" height="32" rx="11" fill="#1f4d3f"/>
+
+  <!-- El que gana. -->
+  <polygon points="259,210 306,159 354,210" fill="#f2f4f6"/>
+  <rect x="273" y="210" width="67" height="136" fill="#f2f4f6"/>
+  <rect x="295" y="235" width="22" height="32" rx="11" fill="#1f4d3f"/>
+
+  <!-- El suelo. -->
+  <rect x="144" y="340" width="224" height="13" rx="6" fill="#7fa89a"/>
+</svg>

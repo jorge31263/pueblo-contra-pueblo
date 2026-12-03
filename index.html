@@ -21,7 +21,31 @@
       }
     </style>
     <title>Pueblo contra pueblo</title>
-    <meta name="description" content="¿Cuál de estos dos pueblos tiene más habitantes? Encadena aciertos y reta a quien quieras." />
+    <meta name="description" content="Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas." />
+
+    <!--
+      Lo que un chat dibuja debajo del enlace cuando alguien pega su racha.
+      Sin esto el enlace sale pelado, y el juego se ve igual de bien, así que
+      no hay forma de enterarse mirando la web.
+
+      Las direcciones van absolutas aunque todo lo demás vaya en relativo: un
+      rastreador llega de fuera y no tiene desde dónde resolver una ruta. La
+      URL y la frase están en src/enlaces.ts, que este fichero no puede
+      importar; lo que las mantiene juntas son las pruebas.
+    -->
+    <link rel="canonical" href="https://jorge31263.github.io/pueblo-contra-pueblo/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jorge31263.github.io/pueblo-contra-pueblo/" />
+    <meta property="og:title" content="Pueblo contra pueblo" />
+    <meta property="og:description" content="Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas." />
+    <meta property="og:locale" content="es_ES" />
+    <!-- El -1 del nombre es a propósito: ver marca/GENERAR.md. -->
+    <meta property="og:image" content="https://jorge31263.github.io/pueblo-contra-pueblo/vistaprevia-1.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Dos campanarios de distinta altura sobre fondo verde, con el nombre del juego" />
+    <!-- Sin esto Twitter y Slack dibujan un recuadro pequeño al lado del texto. -->
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="raiz">

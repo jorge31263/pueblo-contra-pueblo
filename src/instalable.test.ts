@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { PALETA } from "./ui/paleta.js";
+import { ENLACES, DESCRIPCION } from "./enlaces.js";
 
 const raiz = process.cwd();
 const leer = (ruta: string) => readFileSync(resolve(raiz, ruta), "utf8");
@@ -142,10 +143,92 @@ describe("lo que el service worker guarda al instalarse", () => {
     }
   });
 
+  /**
+   * La vista previa solo la piden los rastreadores de los chats, que llegan
+   * una vez y desde fuera. Guardarla en la caché del juego sería regalarle a
+   * cada jugador cincuenta kB que no va a mirar nunca.
+   */
+  it("no guarda la vista previa, que no la pide nadie que juegue", () => {
+    expect(basicos.some((r) => r.includes("vistaprevia"))).toBe(false);
+  });
+
   it("todos los iconos del manifiesto están guardados", () => {
     const manifiesto = JSON.parse(leer("public/manifest.webmanifest"));
     for (const icono of manifiesto.icons) {
       expect(basicos).toContain(icono.src);
     }
+  });
+});
+
+/**
+ * Un enlace pegado en un chat no lo abre nadie hasta que ve qué es. Lo que
+ * WhatsApp, Telegram o Slack dibujan debajo del mensaje sale de estas
+ * etiquetas, y sin ellas el enlace aparece pelado.
+ */
+describe("cómo se presenta el enlace en un chat", () => {
+  const html = leer("index.html");
+
+  it.each(["og:type", "og:url", "og:title", "og:description", "og:image", "og:locale"])(
+    "trae %s",
+    (propiedad) => {
+      expect(html).toMatch(new RegExp(`<meta[^>]+property="${propiedad}"[^>]+content="[^"]+"`));
+    },
+  );
+
+  it("pide la vista previa grande, no el recuadro pequeño", () => {
+    expect(html).toMatch(/name="twitter:card"[^>]+content="summary_large_image"/);
+  });
+
+  /**
+   * Un rastreador no tiene desde dónde resolver una ruta relativa: lo que no
+   * sea absoluto se queda sin vista previa. Y el juego se ve igual de bien,
+   * así que nadie se entera de que no hay imagen.
+   */
+  it.each(["og:url", "og:image"])("%s es absoluta", (propiedad) => {
+    const valor = new RegExp(`property="${propiedad}"[^>]+content="([^"]+)"`).exec(html)?.[1];
+    expect(valor?.startsWith(ENLACES.sitio)).toBe(true);
+  });
+
+  it("y la canónica también apunta al sitio publicado", () => {
+    expect(html).toMatch(new RegExp(`<link[^>]+rel="canonical"[^>]+href="${ENLACES.sitio}"`));
+  });
+
+  it("la imagen que anuncia existe de verdad", () => {
+    const imagen = /property="og:image"[^>]+content="([^"]+)"/.exec(html)?.[1] ?? "";
+    expect(existsSync(resolve(raiz, "public", imagen.slice(ENLACES.sitio.length)))).toBe(true);
+  });
+
+  /**
+   * La URL publicada está escrita a mano en cuatro sitios y ninguno puede
+   * importarla. Una etiqueta nueva con la dirección copiada se queda vieja
+   * sola el día que el sitio cambie de casa.
+   */
+  it("ninguna dirección del index apunta a otro sitio publicado", () => {
+    for (const url of html.match(/https:\/\/[^"\s]+/g) ?? []) {
+      if (url.includes("github.io")) expect(url.startsWith(ENLACES.sitio)).toBe(true);
+    }
+  });
+
+  it("y el README enlaza al mismo sitio", () => {
+    expect(leer("README.md")).toContain(ENLACES.sitio);
+  });
+});
+
+/**
+ * La frase que describe el juego estaba escrita de tres maneras distintas.
+ * La que importa es la del chat: es lo que lee quien recibe una racha sin
+ * saber de qué le hablan.
+ */
+describe("la descripción del juego, en los cuatro sitios donde está escrita", () => {
+  it.each([
+    ["index.html", () => /name="description"[^>]+content="([^"]+)"/.exec(leer("index.html"))?.[1]],
+    [
+      "og:description",
+      () => /property="og:description"[^>]+content="([^"]+)"/.exec(leer("index.html"))?.[1],
+    ],
+    ["el manifiesto", () => JSON.parse(leer("public/manifest.webmanifest")).description],
+    ["package.json", () => JSON.parse(leer("package.json")).description],
+  ])("%s dice la misma frase", (_, leerla) => {
+    expect(leerla()).toBe(DESCRIPCION);
   });
 });

@@ -10,6 +10,7 @@ import {
   MINIMO_NO_TEXTO,
 } from "../pruebas/contraste.js";
 import { PALETA } from "./paleta.js";
+import { DESCRIPCION } from "../enlaces.js";
 
 afterEach(cleanup);
 
@@ -77,5 +78,48 @@ describe("PantallaInicio: los bordes que hacen de control", () => {
     const borde = colorDelBorde(screen.getByRole("button", { name: /modo libre/i }));
     expect(borde).not.toBeNull();
     expect(contraste(borde!, PALETA.hueso)).toBeGreaterThanOrEqual(MINIMO_NO_TEXTO);
+  });
+});
+
+/**
+ * Si la marca solo se viera en la pestaña y en los chats, el juego no tendría
+ * cara para quien lo está jugando. No es una cabecera: aparece aquí y no se
+ * repite en la ronda ni en el resumen, donde el alto hace falta para jugar.
+ */
+describe("PantallaInicio: la marca", () => {
+  it("enseña la marca encima del título, y callada", () => {
+    pintar();
+    const svg = document.querySelector("svg");
+    expect(svg).not.toBeNull();
+    // El h1 de debajo ya dice el nombre; un lector de pantalla lo diría dos veces.
+    expect(svg!.getAttribute("aria-hidden")).toBe("true");
+    expect(svg!.compareDocumentPosition(screen.getByRole("heading", { level: 1 }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
+  /**
+   * Ningún verde llega a 3:1 contra `bosque` y contra `hueso` a la vez, así
+   * que sin su cuadrado detrás la torre baja desaparecería sobre el fondo de
+   * la página.
+   */
+  it("la marca lleva su propio fondo, no el de la página", () => {
+    pintar();
+    const fondos = [...document.querySelectorAll("svg rect")].map((r) => r.getAttribute("fill"));
+    expect(fondos[0]).toBe(PALETA.bosque);
+  });
+});
+
+/**
+ * De esta pantalla salió `DESCRIPCION`: la spec eligió su redacción como la
+ * buena. `instalable.test.ts` ata los sitios que no pueden importarla —el
+ * `index.html`, el manifiesto, el `package.json` y el SVG de la vista previa—,
+ * pero esta sí puede, y mientras la frase estuvo copiada a mano era el único
+ * de los cinco que podía quedarse atrás sin que nadie lo viera.
+ */
+describe("PantallaInicio: la frase del juego", () => {
+  it("es la misma que se comparte", () => {
+    pintar();
+    expect(screen.getByText(DESCRIPCION)).toBeTruthy();
   });
 });

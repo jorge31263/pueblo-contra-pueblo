@@ -1,6 +1,8 @@
+import { Marca } from "./Marca.js";
 import { ComoSeJuega } from "./ComoSeJuega.js";
 import { DeDondeSalenLosDatos } from "./DeDondeSalenLosDatos.js";
 import { AvisoLegal } from "./AvisoLegal.js";
+import { DESCRIPCION } from "../enlaces.js";
 import type { Fuentes } from "../catalogo.js";
 
 type Props = {
@@ -22,12 +24,12 @@ export function PantallaInicio({
 }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-4 py-12 text-center">
+      <Marca className="h-16 w-16 sm:h-20 sm:w-20" />
       <h1 className="font-titular text-4xl font-semibold text-tinta sm:text-5xl">
         Pueblo contra pueblo
       </h1>
-      <p className="text-lg text-suave">
-        Dos pueblos, una pregunta. Acierta cuál gana y encadena la racha más larga que puedas.
-      </p>
+      {/* De aquí salió DESCRIPCION; se lee de allí para que las cinco copias no se separen. */}
+      <p className="text-lg text-suave">{DESCRIPCION}</p>
 
       {diarioJugado ? (
         <p className="rounded-xl bg-aviso px-4 py-3 text-tinta">
