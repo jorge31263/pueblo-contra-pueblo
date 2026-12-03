@@ -79,3 +79,32 @@ describe("PantallaInicio: los bordes que hacen de control", () => {
     expect(contraste(borde!, PALETA.hueso)).toBeGreaterThanOrEqual(MINIMO_NO_TEXTO);
   });
 });
+
+/**
+ * Si la marca solo se viera en la pestaña y en los chats, el juego no tendría
+ * cara para quien lo está jugando. No es una cabecera: aparece aquí y no se
+ * repite en la ronda ni en el resumen, donde el alto hace falta para jugar.
+ */
+describe("PantallaInicio: la marca", () => {
+  it("enseña la marca encima del título, y callada", () => {
+    pintar();
+    const svg = document.querySelector("svg");
+    expect(svg).not.toBeNull();
+    // El h1 de debajo ya dice el nombre; un lector de pantalla lo diría dos veces.
+    expect(svg!.getAttribute("aria-hidden")).toBe("true");
+    expect(svg!.compareDocumentPosition(screen.getByRole("heading", { level: 1 }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+  });
+
+  /**
+   * Ningún verde llega a 3:1 contra `bosque` y contra `hueso` a la vez, así
+   * que sin su cuadrado detrás la torre baja desaparecería sobre el fondo de
+   * la página.
+   */
+  it("la marca lleva su propio fondo, no el de la página", () => {
+    pintar();
+    const fondos = [...document.querySelectorAll("svg rect")].map((r) => r.getAttribute("fill"));
+    expect(fondos[0]).toBe(PALETA.bosque);
+  });
+});

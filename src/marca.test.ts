@@ -155,3 +155,20 @@ describe("la vista previa que ven los chats", () => {
     expect(svg).toContain(DESCRIPCION);
   });
 });
+
+/**
+ * El dibujo está escrito dos veces: una como fichero que se rasteriza y otra
+ * como componente que se pinta en la página. No se confía en que nadie se
+ * acuerde de cambiar los dos.
+ */
+describe("el componente y el fichero dibujan lo mismo", () => {
+  /** Las medidas, sin la etiqueta `<svg>` de fuera, que en cada formato se escribe distinto. */
+  const geometria = (texto: string) => {
+    const dentro = texto.slice(texto.indexOf(">", texto.indexOf("<svg")) + 1);
+    return [...dentro.matchAll(/\s(?:x|y|width|height|rx|points)="([^"]+)"/g)].map((c) => c[1]);
+  };
+
+  it("mismas piezas y mismas medidas", () => {
+    expect(geometria(leer("src/ui/Marca.tsx"))).toEqual(geometria(leer("marca/icono.svg")));
+  });
+});

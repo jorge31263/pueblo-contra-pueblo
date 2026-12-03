@@ -1,3 +1,4 @@
+import { Marca } from "./Marca.js";
 import { ComoSeJuega } from "./ComoSeJuega.js";
 import { DeDondeSalenLosDatos } from "./DeDondeSalenLosDatos.js";
 import { AvisoLegal } from "./AvisoLegal.js";
@@ -22,6 +23,7 @@ export function PantallaInicio({
 }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col items-center gap-6 px-4 py-12 text-center">
+      <Marca className="h-16 w-16 sm:h-20 sm:w-20" />
       <h1 className="font-titular text-4xl font-semibold text-tinta sm:text-5xl">
         Pueblo contra pueblo
       </h1>
