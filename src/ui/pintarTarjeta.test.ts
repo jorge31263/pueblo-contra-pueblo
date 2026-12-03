@@ -51,4 +51,29 @@ describe("el pintor de la tarjeta", () => {
     await Promise.resolve();
     expect(crearUrl).toHaveBeenCalled();
   });
+
+  /**
+   * `fonts.ready` se cumple cuando no queda ninguna carga pendiente, y eso no
+   * dice que Fraunces haya cargado: si el `.woff2` no llega, se cumple igual
+   * y el PNG sale en Georgia. No es solo otra letra. Las cifras de Georgia
+   * bajan de la línea de base, y a 300 px la racha se mete dentro de «de
+   * racha». Hay que pedir la cara que se va a usar.
+   */
+  it("pide Fraunces por su nombre, no se fía de que no quede nada pendiente", async () => {
+    const cargar = vi.fn((_cara: string) => Promise.resolve([]));
+    Object.defineProperty(document, "fonts", {
+      value: { ready: Promise.resolve(), load: cargar },
+      configurable: true,
+    });
+    Object.defineProperty(URL, "createObjectURL", { value: vi.fn(() => "blob:x"), configurable: true });
+    Object.defineProperty(URL, "revokeObjectURL", { value: vi.fn(), configurable: true });
+
+    void tarjetaPng(diario).catch(() => {});
+    await Promise.resolve();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(cargar).toHaveBeenCalled();
+    expect(String(cargar.mock.calls[0]![0])).toMatch(/Fraunces/);
+  });
 });

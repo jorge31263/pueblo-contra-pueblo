@@ -46,6 +46,13 @@ const CUADRO = { lado: 58, hueco: 14 } as const;
 
 const CENTRO = LADO / 2;
 
+/**
+ * El cuerpo más grande de la tarjeta. El pintor lo usa para pedirle a
+ * Fraunces esa cara antes de dibujar: pedir un tamaño concreto es la única
+ * forma de saber que la letra está, y no solo que no queda nada pendiente.
+ */
+export const TAMANO_MAYOR = 300;
+
 export type ClaveColor = keyof typeof PALETA;
 
 export type Orden =
@@ -124,7 +131,7 @@ export function maquetaTarjeta({ racha, semilla, modo }: Resultado): Orden[] {
       tamano: 34,
       color: "apagado",
     },
-    { tipo: "texto", texto: String(racha), centroX: CENTRO, yBase: 619, tamano: 300, color: "bosque" },
+    { tipo: "texto", texto: String(racha), centroX: CENTRO, yBase: 619, tamano: TAMANO_MAYOR, color: "bosque" },
     { tipo: "texto", texto: "de racha", centroX: CENTRO, yBase: 668, tamano: 44, color: "suave" },
     ...rejilla(racha),
     { tipo: "texto", texto: DIRECCION, centroX: CENTRO, yBase: 1014, tamano: 34, color: "apagado" },

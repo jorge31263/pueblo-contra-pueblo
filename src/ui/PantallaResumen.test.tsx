@@ -161,6 +161,23 @@ describe("PantallaResumen: compartir como imagen", () => {
     expect(texto.closest("div")?.nextElementSibling).toContainElement(imagen);
   });
 
+  /**
+   * `informeDeContraste` mide colores, no transparencias: un `opacity` sobre
+   * el botón le pasaría por delante sin que se entere. Y el botón pasa un
+   * rato deshabilitado —preparando la imagen— que es justo cuando se le
+   * está mirando. El ADR 0012 pide 4,5:1 también ahí, aunque la WCAG
+   * perdone los controles deshabilitados.
+   */
+  it("se mide también mientras prepara la imagen, y sin transparencias", () => {
+    conCanvas = true;
+    const { container } = pintar();
+
+    const imagen = screen.getByRole("button", { name: /imagen/i });
+    expect(imagen).toBeDisabled();
+    expect(imagen.className).not.toMatch(/opacity/);
+    expect(informeDeContraste(container)).toBe("");
+  });
+
   it("sin canvas no aparece, y el botón de texto sigue intacto", () => {
     pintar();
     expect(screen.getByRole("button", { name: "Compartir la racha" })).toBeInTheDocument();

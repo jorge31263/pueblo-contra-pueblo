@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, act, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BotonImagen } from "./BotonImagen.js";
 import { hayCanvas, tarjetaPng } from "./pintarTarjeta.js";
@@ -117,5 +117,70 @@ describe("BotonImagen", () => {
     const enviado = compartir.mock.calls[0]![0];
     expect(Object.keys(enviado)).toEqual(["files"]);
     expect(enviado.files![0]!.name).toBe("pueblo-contra-pueblo.png");
+  });
+
+  /**
+   * Un `<a>` que no está en el documento, o cuya URL se revoca en el mismo
+   * tick en que se pulsa, es una descarga que en Firefox y en Safari no
+   * ocurre. Y como el aviso se escribe igual, la pantalla afirma que ha
+   * guardado algo que no existe.
+   */
+  it("el enlace de descarga está en el documento y su URL sobrevive al clic", async () => {
+    Object.assign(navigator, { share: vi.fn(), canShare: () => false });
+    const revocar = vi.fn();
+    Object.defineProperty(URL, "createObjectURL", { value: vi.fn(() => "blob:x"), configurable: true });
+    Object.defineProperty(URL, "revokeObjectURL", { value: revocar, configurable: true });
+
+    let enElDocumento: boolean | null = null;
+    document.addEventListener(
+      "click",
+      (evento) => {
+        const destino = evento.target as HTMLElement;
+        if (destino.tagName === "A") enElDocumento = destino.isConnected;
+      },
+      true,
+    );
+
+    const terminar = imagenPendiente();
+    render(<BotonImagen resultado={diario} />);
+    terminar();
+    await waitFor(() => expect(boton()).toBeEnabled());
+
+    /*
+     * `fireEvent` y no `userEvent`: hace falta mirar el hueco entre el clic y
+     * el siguiente turno del navegador, y `userEvent` ya lo ha cruzado cuando
+     * devuelve. Con los temporizadores parados, ese hueco se puede ver.
+     */
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(boton());
+      await act(async () => {});
+
+      expect(enElDocumento).toBe(true);
+      expect(revocar).not.toHaveBeenCalled();
+
+      vi.advanceTimersByTime(1);
+      expect(revocar).toHaveBeenCalledWith("blob:x");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  /**
+   * Echarse atrás en el menú de compartir es un gesto normal, no un fallo.
+   * El navegador lo cuenta como `AbortError`, y decir «no he podido» ahí es
+   * mentirle a quien lo lee en voz alta.
+   */
+  it("cerrar el menú de compartir no es un error", async () => {
+    const abortado = Object.assign(new Error("cancelado"), { name: "AbortError" });
+    Object.assign(navigator, { share: vi.fn(() => Promise.reject(abortado)), canShare: () => true });
+    const terminar = imagenPendiente();
+    render(<BotonImagen resultado={diario} />);
+    terminar();
+    await waitFor(() => expect(boton()).toBeEnabled());
+
+    await userEvent.click(boton());
+
+    expect(screen.getByRole("status")).toHaveTextContent("");
   });
 });

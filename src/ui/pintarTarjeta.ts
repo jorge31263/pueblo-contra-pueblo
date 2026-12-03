@@ -1,5 +1,5 @@
 import iconoSvg from "../../marca/icono.svg?raw";
-import { maquetaTarjeta, LADO, type Orden } from "../dominio/tarjeta.js";
+import { maquetaTarjeta, LADO, TAMANO_MAYOR, type Orden } from "../dominio/tarjeta.js";
 import { PALETA } from "./paleta.js";
 import type { Resultado } from "../dominio/compartir.js";
 
@@ -28,9 +28,23 @@ export function hayCanvas(): boolean {
   }
 }
 
-/** Las fuentes del documento, si el navegador las expone. */
-function fuentesListas(): Promise<unknown> {
-  return document.fonts?.ready ?? Promise.resolve();
+/**
+ * Fraunces, cargada de verdad.
+ *
+ * `fonts.ready` sola no basta: se cumple cuando no queda ninguna carga
+ * pendiente, y si el `.woff2` no llega no queda ninguna. El PNG saldría en
+ * Georgia, cuyas cifras bajan de la línea de base y a 300 px se meten dentro
+ * de «de racha». Así que se pide la cara por su nombre, que además dispara su
+ * carga si nadie la había pedido todavía.
+ *
+ * Se espera también a `ready`, por si la cara estaba ya a medio cargar.
+ */
+async function fuentesListas(): Promise<void> {
+  const fuentes = document.fonts;
+  if (fuentes === undefined) return;
+  // `load` rechaza si la cara no existe; eso no es motivo para no dar tarjeta.
+  await fuentes.load?.(`600 ${TAMANO_MAYOR}px Fraunces`).catch(() => []);
+  await fuentes.ready;
 }
 
 /** El icono como imagen, a partir del SVG empaquetado. */
