@@ -143,6 +143,15 @@ describe("lo que el service worker guarda al instalarse", () => {
     }
   });
 
+  /**
+   * La vista previa solo la piden los rastreadores de los chats, que llegan
+   * una vez y desde fuera. Guardarla en la caché del juego sería regalarle a
+   * cada jugador cincuenta kB que no va a mirar nunca.
+   */
+  it("no guarda la vista previa, que no la pide nadie que juegue", () => {
+    expect(basicos.some((r) => r.includes("vistaprevia"))).toBe(false);
+  });
+
   it("todos los iconos del manifiesto están guardados", () => {
     const manifiesto = JSON.parse(leer("public/manifest.webmanifest"));
     for (const icono of manifiesto.icons) {
