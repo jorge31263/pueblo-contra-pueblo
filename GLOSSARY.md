@@ -63,3 +63,13 @@ _Avoid_: desafío diario, modo diario, daily
 **Modo libre**:
 Partida de semilla aleatoria, jugable tantas veces como se quiera.
 _Avoid_: modo infinito, endless, práctica, entrenamiento
+
+### Lo que se comparte
+
+**Vista previa**:
+La imagen con la marca y el nombre que los chats dibujan debajo del enlace
+cuando alguien comparte su racha. Es una sola, igual para todos (ADR 0013).
+_Avoid_: tarjeta, card, preview, miniatura, og image
+
+Lo de *tarjeta* no es capricho: en este juego una tarjeta es la de un pueblo,
+la que se pulsa para elegir. La palabra está cogida.
