@@ -22,13 +22,20 @@ function tamanoPng(ruta: string): { ancho: number; alto: number } {
 }
 
 /**
- * El color del píxel de arriba a la izquierda, en hex. Hay que descomprimir
- * los datos del PNG, pero solo hasta el primer píxel: la primera línea empieza
- * con un byte de filtro y, sea cual sea el filtro, el primer píxel de la
- * primera línea no tiene vecinos de los que restar, así que va en crudo.
+ * El píxel de arriba a la izquierda: su color en hex y su opacidad. Hay que
+ * descomprimir los datos del PNG, pero solo hasta el primer píxel: la primera
+ * línea empieza con un byte de filtro y, sea cual sea el filtro, el primer
+ * píxel de la primera línea no tiene vecinos de los que restar, así que va en
+ * crudo.
+ *
+ * La opacidad importa tanto como el color: un icono con la esquina a cero se
+ * ve bien en el navegador, que respeta el alfa, y mal en los sitios que no lo
+ * respetan. En un PNG sin canal alfa todo es opaco, y se dice 255.
  */
-function esquinaPng(ruta: string): string {
+function esquinaPng(ruta: string): { color: string; alfa: number } {
   const bytes = readFileSync(join(process.cwd(), ruta));
+  // En la cabecera IHDR, el byte 25 dice el tipo de color: 6 es RGBA.
+  const conAlfa = bytes[25] === 6 || bytes[25] === 4;
   const trozos: Buffer[] = [];
   // Tras la firma, los bloques van: longitud (4), tipo (4), datos, CRC (4).
   for (let i = 8; i < bytes.length; ) {
@@ -40,7 +47,7 @@ function esquinaPng(ruta: string): string {
   }
   const pixeles = inflateSync(Buffer.concat(trozos));
   const hex = (posicion: number) => pixeles[posicion]!.toString(16).padStart(2, "0");
-  return `#${hex(1)}${hex(2)}${hex(3)}`;
+  return { color: `#${hex(1)}${hex(2)}${hex(3)}`, alfa: conAlfa ? pixeles[4]! : 255 };
 }
 
 /**
@@ -173,6 +180,25 @@ describe("los iconos que se publican", () => {
     expect(leer("marca/mascara.svg")).toMatch(/<rect width="512" height="512"(?![^>]*\srx=)/);
   });
 
+  /**
+   * iOS no respeta el alfa del `apple-touch-icon`: lo compone sobre negro y
+   * luego le aplica su propio recorte, que no es exactamente el redondeo que
+   * lleva el dibujo. Con las esquinas transparentes asoman astillas negras por
+   * el borde, y es el icono que se queda en la pantalla de inicio de quien
+   * añade el juego.
+   *
+   * Por eso este PNG se rasteriza sin el `rx` del fondo: el cuadro lleno, y el
+   * redondeo lo pone iOS. Los de 192 y 512 no van por aquí: esos los usa el
+   * manifiesto como iconos normales, y ahí las esquinas redondeadas son el
+   * dibujo y no un descuido.
+   */
+  it("el de iOS llena el cuadro, porque el recorte lo pone iOS", () => {
+    expect(esquinaPng("public/iconos/icono-180.png")).toEqual({
+      color: PALETA.bosque,
+      alfa: 255,
+    });
+  });
+
   it("el PNG de la máscara mide 512", () => {
     expect(tamanoPng("public/iconos/mascara-512.png")).toEqual({ ancho: 512, alto: 512 });
   });
@@ -187,7 +213,7 @@ describe("los iconos que se publican", () => {
    * icono es transparente y no dice de qué color está pintado.
    */
   it("la máscara está pintada con el fondo de la marca, no con el de antes", () => {
-    expect(esquinaPng("public/iconos/mascara-512.png")).toBe(PALETA.bosque);
+    expect(esquinaPng("public/iconos/mascara-512.png")).toEqual({ color: PALETA.bosque, alfa: 255 });
   });
 });
 
@@ -197,7 +223,7 @@ describe("la vista previa que ven los chats", () => {
   });
 
   it("está pintada con el fondo de la marca", () => {
-    expect(esquinaPng("public/vistaprevia-1.png")).toBe(PALETA.bosque);
+    expect(esquinaPng("public/vistaprevia-1.png")).toEqual({ color: PALETA.bosque, alfa: 255 });
   });
 
   /**

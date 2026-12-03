@@ -34,9 +34,27 @@ hicieron así.
 
 ```bash
 cp marca/icono.svg public/iconos/icono.svg
-for lado in 180 192 512; do rsvg-convert -w $lado -h $lado marca/icono.svg -o public/iconos/icono-$lado.png; done
+for lado in 192 512; do rsvg-convert -w $lado -h $lado marca/icono.svg -o public/iconos/icono-$lado.png; done
 rsvg-convert -w 512 -h 512 marca/mascara.svg -o public/iconos/mascara-512.png
 ```
+
+El de 180 va aparte, sin el redondeo del fondo:
+
+```bash
+sed 's/ rx="112"//' marca/icono.svg | rsvg-convert -w 180 -h 180 -o public/iconos/icono-180.png
+```
+
+**Por qué ese sale distinto.** El de 180 es el `apple-touch-icon`, y iOS no
+respeta el alfa: lo compone sobre negro y luego le aplica su propio recorte,
+que no es exactamente nuestro `rx="112"`. Con las esquinas transparentes
+asoman astillas negras por donde las dos curvas no coinciden, y eso se queda
+en la pantalla de inicio de quien añade el juego. Lleno hasta el borde, el
+recorte lo pone iOS y encaja siempre.
+
+Los de 192 y 512 sí conservan el redondeo: el manifiesto los usa como iconos
+normales, donde las esquinas redondeadas son el dibujo. El que Android recorta
+es `mascara-512.png`, que tiene su propio fichero. Hay una prueba que mide el
+color **y la opacidad** de la esquina de los tres.
 
 ### La vista previa
 
