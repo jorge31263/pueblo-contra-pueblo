@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { semillaDelDia, fechaLegible } from "./semilla.js";
+import { semillaDelDia, fechaLegible, fechaLarga } from "./semilla.js";
 
 const horasEntre = (desde: string, hasta: string): Date[] => {
   const fechas: Date[] = [];
@@ -41,5 +41,17 @@ describe("fechaLegible", () => {
     expect(fechaLegible("2026-11-21")).toBe("21 nov");
     expect(fechaLegible("2026-01-05")).toBe("5 ene");
     expect(fechaLegible("2026-09-30")).toBe("30 sep");
+  });
+});
+
+describe("fechaLarga", () => {
+  /** La tarjeta se mira meses después: «21 nov» no dice de qué año habla. */
+  it("escribe el mes entero y el año, para lo que se publica", () => {
+    expect(fechaLarga("2026-11-21")).toBe("21 de noviembre de 2026");
+    expect(fechaLarga("2026-12-03")).toBe("3 de diciembre de 2026");
+  });
+
+  it("devuelve lo que le den si no es una semilla", () => {
+    expect(fechaLarga("mañana")).toBe("mañana");
   });
 });

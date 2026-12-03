@@ -251,6 +251,7 @@ están todos.
 | [0012](./adr/0012-contraste-minimo-de-45-tambien-en-el-texto-grande.md) | El contraste mínimo es 4,5:1, también en el texto grande |
 | [0013](./adr/0013-una-sola-vista-previa-al-compartir.md) | Una sola vista previa al compartir, no una por racha |
 | [0014](./adr/0014-el-juego-vive-en-pueblocontrapueblo-es.md) | El juego vive en pueblocontrapueblo.es |
+| [0015](./adr/0015-la-racha-se-publica-como-imagen.md) | La racha se publica como imagen, no solo como enlace |
 
 La 0008 desmiente a la 0005: la premisa de la quinta era falsa y se dejó en pie
 para que se vea el error, no para seguirla.
