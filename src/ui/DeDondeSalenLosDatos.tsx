@@ -1,5 +1,5 @@
 import { Panel } from "./Panel.js";
-import { ENLACES } from "../enlaces.js";
+import { DOMINIO, ENLACES } from "../enlaces.js";
 import type { Fuentes } from "../catalogo.js";
 
 
@@ -52,8 +52,9 @@ export function DeDondeSalenLosDatos({ fuentes }: { fuentes: Fuentes }) {
       </p>
       {generado !== undefined && (
         <p>
-          El catálogo del juego se generó el {DIA_COMPLETO.format(generado)}. Hasta que no se
-          vuelva a generar, las cifras son las de ese día aunque las fuentes publiquen otras.
+          El catálogo que sirve {DOMINIO} se generó el {DIA_COMPLETO.format(generado)}. Hasta
+          que no se vuelva a generar, las cifras son las de ese día aunque las fuentes publiquen
+          otras.
         </p>
       )}
       <p>

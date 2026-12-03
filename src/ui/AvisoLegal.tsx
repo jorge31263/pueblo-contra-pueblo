@@ -1,5 +1,5 @@
 import { Panel } from "./Panel.js";
-import { ENLACES } from "../enlaces.js";
+import { DOMINIO, ENLACES } from "../enlaces.js";
 
 const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement";
 
@@ -10,9 +10,6 @@ const PRIVACIDAD_GITHUB = "https://docs.github.com/es/site-policy/privacy-polici
  * a título particular", que también es cierto, y no se queda un hueco.
  */
 const TITULAR: string | undefined = "Jorge Landa Basterra";
-
-/** El dominio sale de `ENLACES.sitio`: una mudanza no puede dejar el aviso mintiendo. */
-const DOMINIO = new URL(ENLACES.sitio).hostname;
 
 const ACTUALIZADO = "3 de diciembre de 2026";
 

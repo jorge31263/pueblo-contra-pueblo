@@ -3,6 +3,7 @@ import { render, screen, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { DeDondeSalenLosDatos } from "./DeDondeSalenLosDatos.js";
 import type { Fuentes } from "../catalogo.js";
+import { DOMINIO } from "../enlaces.js";
 
 afterEach(cleanup);
 
@@ -16,6 +17,15 @@ const abrir = async (fuentes: Fuentes = FUENTES) => {
 };
 
 describe("DeDondeSalenLosDatos", () => {
+  /**
+   * Las cifras son una copia congelada, y quien avisa de un error tiene que
+   * poder decir de qué copia habla. El dominio nombra esta.
+   */
+  it("dice de qué sitio son las cifras que enseña", async () => {
+    const texto = await abrir();
+    expect(texto).toContain(DOMINIO);
+  });
+
   it("nombra las tres fuentes y qué saca de cada una", async () => {
     const texto = await abrir();
     expect(texto).toMatch(/INE/);

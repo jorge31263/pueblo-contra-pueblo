@@ -36,3 +36,10 @@ export const ENLACES = {
   // resuelve igual y el enlace sigue llevando al fichero.
   licencia: `${REPOSITORIO}/blob/HEAD/LICENSE`,
 } as const;
+
+/**
+ * El dominio a secas, para los textos que lo nombran en vez de enlazarlo.
+ * Sale de `sitio` para que una mudanza no deje medio juego hablando de la
+ * casa vieja.
+ */
+export const DOMINIO = new URL(ENLACES.sitio).hostname;
