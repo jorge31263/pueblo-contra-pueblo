@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!--
+    La marca del juego: dos campanarios de distinta altura, que es la partida
+    entera en un dibujo. De cerca son dos pueblos; al encoger a la pestaña se
+    reducen solos a dos barras, una más alta que la otra.
+
+    De aquí salen todos los PNG que se publican. No se edita el de public/:
+    se edita este y se vuelve a generar. Ver marca/GENERAR.md.
+
+    Los colores son los de src/ui/paleta.ts y hay una prueba que lo comprueba:
+    un hex suelto no pasaría por la medida de contraste.
+  -->
+  <rect width="512" height="512" rx="112" fill="#1f4d3f"/>
+
+  <!-- El pueblo que pierde: más bajo, en el verde medio. -->
+  <polygon points="116,284 184,220 252,284" fill="#7fa89a"/>
+  <rect x="136" y="284" width="96" height="122" fill="#7fa89a"/>
+  <rect x="168" y="318" width="32" height="46" rx="16" fill="#1f4d3f"/>
+
+  <!-- El que gana: más alto, y en el color que más resalta sobre el fondo. -->
+  <polygon points="260,212 328,140 396,212" fill="#f2f4f6"/>
+  <rect x="280" y="212" width="96" height="194" fill="#f2f4f6"/>
+  <rect x="312" y="248" width="32" height="46" rx="16" fill="#1f4d3f"/>
+
+  <!-- El suelo: sin él las dos torres flotan y no se leen como un paisaje. -->
+  <rect x="96" y="398" width="320" height="18" rx="9" fill="#7fa89a"/>
+</svg>
