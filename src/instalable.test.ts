@@ -228,9 +228,8 @@ describe("cómo se presenta el enlace en un chat", () => {
  * La que importa es la del chat: es lo que lee quien recibe una racha sin
  * saber de qué le hablan.
  */
-describe("la descripción del juego, en los cuatro sitios donde está escrita", () => {
+describe("la descripción del juego, en los sitios que la comparten", () => {
   it.each([
-    ["index.html", () => /name="description"[^>]+content="([^"]+)"/.exec(leer("index.html"))?.[1]],
     [
       "og:description",
       () => /property="og:description"[^>]+content="([^"]+)"/.exec(leer("index.html"))?.[1],
@@ -257,6 +256,21 @@ describe("lo que lee un buscador sin ejecutar el juego", () => {
   it("el cuerpo cuenta de qué va el juego, no solo que está cargando", () => {
     expect(texto).toMatch(/municipios|pueblos/i);
     expect(texto.length).toBeGreaterThan(200);
+  });
+
+  /**
+   * El título y la descripción que enseña Google no son la frase del chat
+   * (DESCRIPCION): quien llega desde un buscador no conoce el juego y busca
+   * "qué pueblo tiene más habitantes". Lo que se comprueba es que digan eso y
+   * que quepan, porque Google recorta lo que se pasa de largo.
+   */
+  it("el título y la descripción para el buscador dicen qué se compara y caben", () => {
+    const titulo = /<title>([^<]+)<\/title>/.exec(html)?.[1] ?? "";
+    const descripcion = /name="description"[^>]+content="([^"]+)"/.exec(html)?.[1] ?? "";
+    expect(titulo).toMatch(/habitantes/i);
+    expect(titulo.length).toBeLessThanOrEqual(60);
+    expect(descripcion).toMatch(/habitantes/i);
+    expect(descripcion.length).toBeLessThanOrEqual(160);
   });
 
   it("se presenta como un juego, con la misma dirección y la misma frase", () => {
